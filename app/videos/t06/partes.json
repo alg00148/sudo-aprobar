@@ -1,0 +1,167 @@
+{
+ "tema": 6,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "Dónde cabe cada proceso: particiones fijas, base y límite",
+   "archivo": "t06-1.mp4",
+   "duracion_min": 10.7,
+   "lecciones": [
+    "T6-1",
+    "T6-2"
+   ],
+   "test": [
+    {
+     "id_banco": "t6-7b-02"
+    },
+    {
+     "id_banco": "t6-7b-16"
+    },
+    {
+     "id_banco": "t6-7b-21"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v6-11"
+    },
+    {
+     "id_vf": "v6-12"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Particiones dinámicas: huecos, fusión, colocación e intercambio",
+   "archivo": "t06-2.mp4",
+   "duracion_min": 7.4,
+   "lecciones": [
+    "T6-3",
+    "T6-4"
+   ],
+   "test": [
+    {
+     "id_banco": "t6-8a-05"
+    },
+    {
+     "id_banco": "t6-8a-14"
+    },
+    {
+     "id_banco": "t6-8a-18"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v6-01"
+    },
+    {
+     "id_vf": "v6-09"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Paginación: páginas, marcos y traducción de direcciones",
+   "archivo": "t06-3.mp4",
+   "duracion_min": 10.3,
+   "lecciones": [
+    "T6-5"
+   ],
+   "test": [
+    {
+     "id_banco": "t6-8b-08"
+    },
+    {
+     "id_banco": "t6-8b-04"
+    },
+    {
+     "id_banco": "t6-8b-05"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v6-03"
+    },
+    {
+     "id_vf": "v6-08"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "La tabla de páginas, la TLB, y proteger y compartir página a página",
+   "archivo": "t06-4.mp4",
+   "duracion_min": 7.5,
+   "lecciones": [
+    "T6-6",
+    "T6-7"
+   ],
+   "test": [
+    {
+     "id_banco": "t6-8b-28"
+    },
+    {
+     "id_banco": "t6-a2-11"
+    },
+    {
+     "id_banco": "t6-9a-13"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v6-04"
+    },
+    {
+     "id_vf": "v6-10"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "Segmentación, segmentación paginada y la memoria del núcleo",
+   "archivo": "t06-5.mp4",
+   "duracion_min": 8.6,
+   "lecciones": [
+    "T6-8",
+    "T6-9"
+   ],
+   "test": [
+    {
+     "id_banco": "t6-9a-23"
+    },
+    {
+     "id_banco": "t6-9a-26"
+    },
+    {
+     "id_banco": "t6-c2-05"
+    }
+   ],
+   "cortas": [
+    {
+     "nueva": {
+      "afirmacion": "Con segmentación, si el segmento 0 tiene base 4096 y límite 1200, la dirección (0, 1200) es válida y corresponde a la física 5296.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. El límite es el tamaño del segmento: un desplazamiento solo es válido si es menor que el límite, así que el último válido es 1199 (física 4096 + 1199 = 5295). Con d = 1200 el hardware lanza una excepción antes de sumar y no hay dirección física. Se compara el desplazamiento con el límite, no la dirección física.",
+      "puntos_clave": [
+       "Válida solo si d < límite",
+       "El último desplazamiento válido es 1199 (física 5295)",
+       "Con d = 1200, excepción y no hay física"
+      ]
+     }
+    },
+    {
+     "nueva": {
+      "afirmacion": "La segmentación paginada de Multics tiene fragmentación externa, porque sus segmentos miden distinto.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. En la segmentación paginada cada segmento se divide en páginas que van a marcos sueltos, así que la memoria se reparte en marcos iguales y no hay fragmentación externa. Lo que queda es fragmentación interna en la última página de cada segmento. A cambio, para traducir hay que consultar dos tablas: la de segmentos, que apunta a la tabla de páginas del segmento, y esa tabla de páginas.",
+      "puntos_clave": [
+       "Cada segmento se pagina: memoria repartida en marcos",
+       "Sin externa; interna en la última página de cada segmento",
+       "Dos tablas para traducir"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

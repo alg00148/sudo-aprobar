@@ -1,0 +1,157 @@
+{
+ "tema": 8,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "Dispositivos muy distintos; controlador, gestor y las capas de la E/S",
+   "archivo": "t08-1.mp4",
+   "duracion_min": 8.6,
+   "lecciones": [
+    "T8-1",
+    "T8-2"
+   ],
+   "test": [
+    {
+     "id_banco": "t8-11b-03"
+    },
+    {
+     "id_banco": "t8-11b-04"
+    },
+    {
+     "id_banco": "t8-11b-06"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v8-01"
+    },
+    {
+     "id_vf": "v8-10"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Espera activa, interrupciones y DMA",
+   "archivo": "t08-2.mp4",
+   "duracion_min": 7.3,
+   "lecciones": [
+    "T8-3",
+    "T8-4"
+   ],
+   "test": [
+    {
+     "id_banco": "t8-a2-13"
+    },
+    {
+     "id_banco": "t8-11b-10"
+    },
+    {
+     "id_banco": "t8-11b-09"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v8-03"
+    },
+    {
+     "id_vf": "v8-02"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Búferes, caché, spooling, errores y protección",
+   "archivo": "t08-3.mp4",
+   "duracion_min": 6.8,
+   "lecciones": [
+    "T8-5"
+   ],
+   "test": [
+    {
+     "id_banco": "t8-11b-19"
+    },
+    {
+     "id_banco": "t8-11b-21"
+    },
+    {
+     "id_banco": "t8-11b-23"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v8-07"
+    },
+    {
+     "id_vf": "v8-06"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "El ciclo de una read(), de principio a fin",
+   "archivo": "t08-4.mp4",
+   "duracion_min": 7.7,
+   "lecciones": [
+    "T8-6"
+   ],
+   "test": [
+    {
+     "id_banco": "t8-11b-27"
+    },
+    {
+     "id_banco": "t8-a1-08"
+    },
+    {
+     "id_banco": "t8-11b-26"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v8-09"
+    },
+    {
+     "id_vf": "v8-08"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "E/S que no bloquea (select, epoll, io_uring) y la pila de E/S de Linux",
+   "archivo": "t08-5.mp4",
+   "duracion_min": 9,
+   "lecciones": [
+    "T8-7",
+    "T8-8"
+   ],
+   "test": [
+    {
+     "id_banco": "t8-c2-02"
+    },
+    {
+     "id_banco": "t8-c1-06"
+    },
+    {
+     "id_banco": "t8-c2-04"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v8-11"
+    },
+    {
+     "nueva": {
+      "afirmacion": "cat lee un fichero de 100 MiB pidiendo 128 KiB en cada llamada. strace -c cuenta 802 llamadas read, aunque solo 800 traen datos del fichero.",
+      "verdadera": true,
+      "respuesta_modelo": "Verdadera. 100 MiB / 128 KiB = 102 400 KiB / 128 KiB = 800 lecturas con datos. Se suman la lectura final, que devuelve 0 (fin de fichero), y la del arranque, con la que cat lee su biblioteca: 802. Es el mismo recuento de la ampliación, que con 200 MiB da 1600 + 2 = 1602. strace solo ve las llamadas: lo que ocurre por debajo (caché, capa de bloques, gestor) solo se nota en el tiempo de cada una.",
+      "puntos_clave": [
+       "100 MiB / 128 KiB = 800 lecturas con datos",
+       "Más la que devuelve 0 y la del arranque: 802",
+       "strace solo ve las llamadas al sistema"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "tema": 3,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "Programa y proceso; tres estados, cuatro transiciones y sus colas",
+   "archivo": "t03-1.mp4",
+   "duracion_min": 7.9,
+   "lecciones": [
+    "T3-1",
+    "T3-2"
+   ],
+   "test": [
+    {
+     "id_banco": "t3-3b-03"
+    },
+    {
+     "id_banco": "t3-3b-12"
+    },
+    {
+     "id_banco": "t3-3b-16"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v3-03"
+    },
+    {
+     "nueva": {
+      "afirmacion": "Con una sola unidad de proceso puede haber muchos procesos listos y muchos bloqueados, pero como mucho uno en ejecución.",
+      "verdadera": true,
+      "respuesta_modelo": "Verdadera. En ejecución está el proceso que ocupa la unidad de proceso, y con una sola unidad solo puede ocuparla uno. Listos (solo les falta la unidad de proceso) y bloqueados (les falta algo más: el final de una E/S, un dato, un recurso) puede haber tantos como procesos: esperan en la cola de listos o en la cola de bloqueados de su suceso.",
+      "puntos_clave": [
+       "En ejecución: el que ocupa la unidad de proceso; como mucho uno",
+       "Listos y bloqueados: tantos como procesos",
+       "Esperan en la cola de listos o en la de su suceso"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Suspender un proceso: cinco y siete estados, las letras de Linux y la imagen del proceso",
+   "archivo": "t03-2.mp4",
+   "duracion_min": 9.4,
+   "lecciones": [
+    "T3-3",
+    "T3-4"
+   ],
+   "test": [
+    {
+     "id_banco": "t3-3b-24"
+    },
+    {
+     "id_banco": "t3-4a-05"
+    },
+    {
+     "id_banco": "t3-4a-08"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v3-08"
+    },
+    {
+     "nueva": {
+      "afirmacion": "El BCP de un proceso está en su espacio de direcciones, junto a la pila y el montículo.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. La imagen del proceso tiene cinco partes: código, datos, montículo y pila están en el espacio de direcciones del proceso, pero el BCP está en la memoria del núcleo, fuera de su alcance. Si el proceso pudiera escribir en él, podría darse la prioridad máxima. Por eso, al suspender, salen al disco las cuatro zonas y el BCP se queda en memoria.",
+      "puntos_clave": [
+       "Código, datos, montículo y pila: espacio del proceso",
+       "BCP: memoria del núcleo",
+       "Al suspender, el BCP se queda en memoria"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "El bloque de control de proceso (BCP), /proc y task_struct",
+   "archivo": "t03-3.mp4",
+   "duracion_min": 6.7,
+   "lecciones": [
+    "T3-5"
+   ],
+   "test": [
+    {
+     "id_banco": "t3-4a-15"
+    },
+    {
+     "id_banco": "t3-4a-19"
+    },
+    {
+     "id_banco": "t3-4a-27"
+    }
+   ],
+   "cortas": [
+    {
+     "nueva": {
+      "afirmacion": "Mientras un proceso se ejecuta, su BCP contiene el valor actual de su contador de programa.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. Mientras el proceso se ejecuta, el valor vivo del contador de programa está en el procesador y el del BCP está desactualizado. El estado del procesador del BCP solo tiene sentido mientras el proceso no se ejecuta: se copia al BCP cuando el proceso deja la unidad de proceso (guardar) y vuelve al procesador cuando la recupera (restaurar).",
+      "puntos_clave": [
+       "El valor vivo está en el procesador",
+       "El BCP se actualiza al guardar el contexto",
+       "Solo vale mientras el proceso no se ejecuta"
+      ]
+     }
+    },
+    {
+     "nueva": {
+      "afirmacion": "Un usuario corriente puede bajar la prioridad de su proceso con una llamada al sistema, pero no subirla.",
+      "verdadera": true,
+      "respuesta_modelo": "Verdadera. El proceso no puede escribir en su BCP, que está en la memoria del núcleo (lo impide el procesador por el modo dual). Para cambiar su prioridad pide al núcleo una llamada al sistema, como setpriority, y el núcleo comprueba los permisos: a un usuario corriente le deja bajarla, pero no subirla.",
+      "puntos_clave": [
+       "El BCP lo protege el procesador",
+       "Se pide con una llamada al sistema (setpriority)",
+       "El núcleo comprueba permisos: bajar sí, subir no"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "Crear y terminar procesos: fork, copia en escritura, exec, exit, wait, zombis y huérfanos",
+   "archivo": "t03-4.mp4",
+   "duracion_min": 9.7,
+   "lecciones": [
+    "T3-6",
+    "T3-7"
+   ],
+   "test": [
+    {
+     "id_banco": "t3-4b-05"
+    },
+    {
+     "id_banco": "t3-4b-10"
+    },
+    {
+     "id_banco": "t3-zh-12"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v3-11"
+    },
+    {
+     "id_vf": "v3-06"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "Cambio de modo, de contexto y de proceso; el planificador que elige y cambia",
+   "archivo": "t03-5.mp4",
+   "duracion_min": 6.1,
+   "lecciones": [
+    "T3-8",
+    "T3-9"
+   ],
+   "test": [
+    {
+     "id_banco": "t3-4b-26"
+    },
+    {
+     "id_banco": "t3-pl-20"
+    },
+    {
+     "id_banco": "t3-pl-03"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v3-09"
+    },
+    {
+     "nueva": {
+      "afirmacion": "Todo cambio de proceso incluye dos cambios de contexto, pero puede haber cambios de contexto sin cambio de proceso.",
+      "verdadera": true,
+      "respuesta_modelo": "Verdadera. Cada activador (interrupción, excepción o llamada al sistema) guarda el contexto al entrar en el núcleo y lo restaura al salir, aunque continúe el mismo proceso, como en getpid(). Solo hay cambio de proceso si el que continúa es otro: sus siete pasos empiezan guardando el contexto de A (paso 1) y terminan restaurando el de B (paso 7), los dos cambios de contexto.",
+      "puntos_clave": [
+       "Cada activador guarda y restaura el contexto",
+       "getpid(): cambios de contexto sin cambio de proceso",
+       "Cambio de proceso: pasos 1 y 7, guardar A y restaurar B"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

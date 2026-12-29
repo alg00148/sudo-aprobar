@@ -1,0 +1,158 @@
+{
+ "tema": 2,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "Qué se ejecuta en modo núcleo: monolítica, en niveles e híbrida",
+   "archivo": "t02-1.mp4",
+   "duracion_min": 9.6,
+   "lecciones": [
+    "T2-1",
+    "T2-2"
+   ],
+   "test": [
+    {
+     "id_banco": "t2-2b-03"
+    },
+    {
+     "id_banco": "t2-2b-19"
+    },
+    {
+     "id_banco": "t2-2b-07"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v2-05"
+    },
+    {
+     "id_vf": "v2-01"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Micronúcleo: lo que cuesta un mismo read()",
+   "archivo": "t02-2.mp4",
+   "duracion_min": 9.3,
+   "lecciones": [
+    "T2-3"
+   ],
+   "test": [
+    {
+     "id_banco": "t2-2b-26"
+    },
+    {
+     "id_banco": "t2-2b-30"
+    },
+    {
+     "id_banco": "t2-mono-03"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v2-03"
+    },
+    {
+     "id_vf": "v2-04"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Máquinas virtuales e hipervisores; contenedores y Docker",
+   "archivo": "t02-3.mp4",
+   "duracion_min": 10.7,
+   "lecciones": [
+    "T2-4",
+    "T2-5"
+   ],
+   "test": [
+    {
+     "id_banco": "t2-3a-07"
+    },
+    {
+     "id_banco": "t2-3a-12"
+    },
+    {
+     "id_banco": "t2-cont-20"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v2-10"
+    },
+    {
+     "id_vf": "v2-08"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "¿Máquina virtual o contenedor? y la clasificación de los sistemas operativos",
+   "archivo": "t02-4.mp4",
+   "duracion_min": 9.3,
+   "lecciones": [
+    "T2-6",
+    "T2-7"
+   ],
+   "test": [
+    {
+     "id_banco": "t2-mvct-20"
+    },
+    {
+     "id_banco": "t2-mvct-22"
+    },
+    {
+     "id_banco": "t2-3a-22"
+    }
+   ],
+   "cortas": [
+    {
+     "nueva": {
+      "afirmacion": "En un servidor de 64 GiB caben 24 máquinas virtuales de 2,5 GiB cada una (2 GiB de sistema huésped y 0,5 GiB de aplicación) tanto si el hipervisor ocupa 4 GiB como si ocupa 2 GiB.",
+      "verdadera": true,
+      "respuesta_modelo": "Verdadera. Se resta la parte fija, que se paga una sola vez, y se divide por el coste de cada instancia. Con 4 GiB: (64 − 4) ÷ 2,5 = 24 exactas. Con 2 GiB: (64 − 2) ÷ 2,5 = 24,8, y una máquina virtual que no cabe entera no se puede lanzar, así que se redondea hacia abajo: también 24. Decir 25 es redondear hacia arriba.",
+      "puntos_clave": [
+       "Instancias = ⌊(total − parte fija) ÷ coste por instancia⌋",
+       "Con 4 GiB: 60 ÷ 2,5 = 24",
+       "Con 2 GiB: 62 ÷ 2,5 = 24,8 → 24, hacia abajo"
+      ]
+     }
+    },
+    {
+     "id_vf": "v2-09"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "El arranque: del botón de encendido a la sesión, y UEFI por dentro",
+   "archivo": "t02-5.mp4",
+   "duracion_min": 7.7,
+   "lecciones": [
+    "T2-8",
+    "T2-9"
+   ],
+   "test": [
+    {
+     "id_banco": "t2-arr-02"
+    },
+    {
+     "id_banco": "t2-arr-19"
+    },
+    {
+     "id_banco": "t2-uefi-19"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v2-11"
+    },
+    {
+     "id_vf": "v2-12"
+    }
+   ]
+  }
+ ]
+}

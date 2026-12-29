@@ -1,0 +1,167 @@
+{
+ "tema": 7,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "Ejecutar sin estar entero en memoria: el fallo de página",
+   "archivo": "t07-1.mp4",
+   "duracion_min": 8.4,
+   "lecciones": [
+    "T7-1",
+    "T7-2"
+   ],
+   "test": [
+    {
+     "id_banco": "t7-9b-05"
+    },
+    {
+     "id_banco": "t7-9b-10"
+    },
+    {
+     "id_banco": "t7-9b-29"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v7-11"
+    },
+    {
+     "nueva": {
+      "afirmacion": "Con memoria virtual y paginación por demanda, todas las páginas de un proceso tienen que estar en memoria antes de que empiece a ejecutarse.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. Con paginación por demanda una página entra solo cuando el proceso la toca y se produce un fallo de página; en la versión pura el proceso empieza sin ninguna página cargada. En memoria solo está el conjunto residente y el resto espera en el área de intercambio. Exigir todas las páginas en marcos era lo propio de la paginación simple del tema 6.",
+      "puntos_clave": [
+       "Por demanda: la página entra al fallar",
+       "Puede empezar sin ninguna página (paginación por demanda pura)",
+       "Todas las páginas en marcos era la paginación simple"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Cuánto cuesta un fallo: el tiempo efectivo, de la TLB al disco",
+   "archivo": "t07-2.mp4",
+   "duracion_min": 8.4,
+   "lecciones": [
+    "T7-3"
+   ],
+   "test": [
+    {
+     "id_banco": "t7-c3-05"
+    },
+    {
+     "id_banco": "t7-11a-15"
+    },
+    {
+     "id_banco": "t7-9b-28"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v7-01"
+    },
+    {
+     "id_vf": "v7-02"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Sin marco libre: FIFO, la anomalía de Belady, el óptimo y LRU",
+   "archivo": "t07-3.mp4",
+   "duracion_min": 6.3,
+   "lecciones": [
+    "T7-4",
+    "T7-5"
+   ],
+   "test": [
+    {
+     "id_banco": "t7-10a-13"
+    },
+    {
+     "id_banco": "t7-10a-19"
+    },
+    {
+     "id_banco": "t7-10a-15"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v7-03"
+    },
+    {
+     "id_vf": "v7-12"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "El bit de referencia: envejecimiento, reloj, reloj mejorado y Linux",
+   "archivo": "t07-4.mp4",
+   "duracion_min": 6.2,
+   "lecciones": [
+    "T7-6",
+    "T7-7"
+   ],
+   "test": [
+    {
+     "id_banco": "t7-10b-05"
+    },
+    {
+     "id_banco": "t7-10b-14"
+    },
+    {
+     "id_banco": "t7-10b-13"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v7-06"
+    },
+    {
+     "nueva": {
+      "afirmacion": "En el paso ① del reloj mejorado, la aguja pone a 0 el bit de referencia de cada página que salta mientras busca una de la clase (0, 0).",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. El paso ① solo mira: busca una página (0, 0) sin tocar ningún bit. Los bits de referencia se apagan en el paso ②, que busca una página (0, 1) y pone R a 0 en cada página que salta. Si tampoco hay víctima, se vuelve al paso ①, y como ya todos los R están a 0 la víctima aparece seguro.",
+      "puntos_clave": [
+       "El paso ① no toca ningún bit",
+       "Los R se apagan en el paso ②, que busca (0, 1)",
+       "Después se repite el ① y la víctima aparece"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "Marcos por proceso, hiperpaginación, conjunto de trabajo y tablas de páginas reales",
+   "archivo": "t07-5.mp4",
+   "duracion_min": 8.8,
+   "lecciones": [
+    "T7-8",
+    "T7-9"
+   ],
+   "test": [
+    {
+     "id_banco": "t7-10b-23"
+    },
+    {
+     "id_banco": "t7-11a-08"
+    },
+    {
+     "id_banco": "t7-11a-18"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v7-08"
+    },
+    {
+     "id_vf": "v7-10"
+    }
+   ]
+  }
+ ]
+}

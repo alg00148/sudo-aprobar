@@ -1,0 +1,176 @@
+{
+ "tema": 1,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "Qué es un sistema operativo y sus dos caras",
+   "archivo": "t01-1.mp4",
+   "duracion_min": 10.7,
+   "lecciones": [
+    "T1-1",
+    "T1-2"
+   ],
+   "test": [
+    {
+     "id_banco": "t1-1b-01"
+    },
+    {
+     "id_banco": "t1-1b-02"
+    },
+    {
+     "id_banco": "t1-1b-15"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v1-01"
+    },
+    {
+     "nueva": {
+      "afirmacion": "Mientras un proceso de usuario ocupa la única unidad de proceso, el sistema operativo lo vigila en paralelo desde el núcleo.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. El sistema operativo es software que ejecuta el mismo procesador: con una sola unidad de proceso, o se ejecuta el proceso o se ejecuta el núcleo. Mientras corre el proceso, el sistema no se está ejecutando y no vigila nada; recupera el control cuando llega una interrupción (por ejemplo, la del reloj), una excepción o una llamada al sistema. La comprobación de cada instrucción no la hace el sistema operativo, sino el hardware, que consulta el bit de modo.",
+      "puntos_clave": [
+       "Con una unidad de proceso, o se ejecuta el proceso o el núcleo",
+       "El sistema recupera el control por una interrupción, una excepción o una llamada",
+       "La comprobación de cada instrucción la hace el hardware"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "De la monoprogramación a la multiprogramación",
+   "archivo": "t01-2.mp4",
+   "duracion_min": 9.3,
+   "lecciones": [
+    "T1-3",
+    "T1-4"
+   ],
+   "test": [
+    {
+     "id_banco": "t1-1b-23"
+    },
+    {
+     "id_banco": "t1-1b-25"
+    },
+    {
+     "id_banco": "t1-1b-06"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v1-02"
+    },
+    {
+     "id_vf": "v1-03"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Cómo se pide algo al sistema operativo",
+   "archivo": "t01-3.mp4",
+   "duracion_min": 7.8,
+   "lecciones": [
+    "T1-5",
+    "T1-6"
+   ],
+   "test": [
+    {
+     "id_banco": "t1-2a-02"
+    },
+    {
+     "id_banco": "t1-2a-03"
+    },
+    {
+     "id_banco": "t1-2a-17"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v1-11"
+    },
+    {
+     "id_vf": "v1-06"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "Modo dual, protección y la llamada en Linux",
+   "archivo": "t01-4.mp4",
+   "duracion_min": 8.4,
+   "lecciones": [
+    "T1-7",
+    "T1-8"
+   ],
+   "test": [
+    {
+     "id_banco": "t1-md-27"
+    },
+    {
+     "id_banco": "t1-2a-06"
+    },
+    {
+     "id_banco": "t1-an-07"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v1-09"
+    },
+    {
+     "id_vf": "v1-08"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "De los lotes a la nube: historia, multiusuario y tiempo real",
+   "archivo": "t01-5.mp4",
+   "duracion_min": 11.7,
+   "lecciones": [
+    "T1-9"
+   ],
+   "test": [
+    {
+     "id_banco": "t1-hi-04"
+    },
+    {
+     "id_banco": "t1-hi-05"
+    },
+    {
+     "id_banco": "t1-1b-20"
+    }
+   ],
+   "cortas": [
+    {
+     "nueva": {
+      "afirmacion": "Un portátil con un solo usuario que ejecuta muchos procesos a la vez es un sistema multiusuario.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. Es un sistema multitarea: ejecuta muchos procesos, pero atiende a una sola persona. Multiusuario significa atender a varias personas a la vez, cada una con su identidad, su sesión y sus procesos. Lo que añade el multiusuario es precisamente esa identidad, y de ella salen la protección entre usuarios, la contabilidad y una equidad medida entre personas y no entre procesos.",
+      "puntos_clave": [
+       "Muchos procesos con un usuario es multitarea",
+       "Multiusuario: varias personas con identidad, sesión y procesos propios",
+       "La identidad trae protección, contabilidad y equidad entre personas"
+      ]
+     }
+    },
+    {
+     "nueva": {
+      "afirmacion": "Un contenedor lleva su propio núcleo del sistema operativo, igual que una máquina virtual.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. Un contenedor está formado por procesos del anfitrión aislados entre sí que comparten el núcleo del anfitrión. La que lleva su propio sistema operativo completo, con su núcleo, es la máquina virtual, que se ejecuta sobre un hipervisor. Ninguno de los dos es la «máquina virtual» del tema 1, que es la virtualización de cada recurso que hace todo sistema operativo.",
+      "puntos_clave": [
+       "El contenedor comparte el núcleo del anfitrión",
+       "La máquina virtual lleva su propio sistema operativo sobre un hipervisor",
+       "No confundir con la máquina extendida del tema 1"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

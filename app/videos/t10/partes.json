@@ -1,0 +1,167 @@
+{
+ "tema": 10,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "Ficheros, directorios y enlaces; el bloque, la asignación contigua y enlazada, y la FAT",
+   "archivo": "t10-1.mp4",
+   "duracion_min": 8.9,
+   "lecciones": [
+    "T10-1",
+    "T10-2"
+   ],
+   "test": [
+    {
+     "id_banco": "t10-13a-12"
+    },
+    {
+     "id_banco": "t10-13a-17"
+    },
+    {
+     "id_banco": "t10-13a-61"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v10-01"
+    },
+    {
+     "id_vf": "v10-04"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "El nodo i y su escalera de direcciones: el problema del examen",
+   "archivo": "t10-2.mp4",
+   "duracion_min": 7.9,
+   "lecciones": [
+    "T10-3"
+   ],
+   "test": [
+    {
+     "id_banco": "t10-13a-22"
+    },
+    {
+     "id_banco": "t10-a2-14"
+    },
+    {
+     "id_banco": "t10-a2-24"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v10-05"
+    },
+    {
+     "id_vf": "v10-06"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Extensiones y sistemas reales, y de la ruta al bloque",
+   "archivo": "t10-3.mp4",
+   "duracion_min": 8,
+   "lecciones": [
+    "T10-4",
+    "T10-5"
+   ],
+   "test": [
+    {
+     "id_banco": "t10-13a-34"
+    },
+    {
+     "id_banco": "t10-13a-32"
+    },
+    {
+     "id_banco": "t10-a1-25"
+    }
+   ],
+   "cortas": [
+    {
+     "nueva": {
+      "afirmacion": "Un fichero de 100 MB guardado en 25 600 bloques de 4 KB seguidos necesita en ext4 una dirección por cada bloque, igual que con la escalera de ext3.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. ext4 describe los bloques con extensiones: cada una es un tramo de bloques contiguos dado por dos números, dónde empieza y cuántos bloques tiene. Como los 25 600 bloques están seguidos y una extensión llega a 32 768 bloques, basta una sola extensión. La escalera de ext3 sí anota una dirección por bloque, y el nodo i de ext4 guarda hasta cuatro extensiones sin bloques adicionales.",
+      "puntos_clave": [
+       "Extensión: inicio y longitud de un tramo contiguo",
+       "Una extensión llega a 32 768 bloques: basta una",
+       "La escalera anota una dirección por bloque"
+      ]
+     }
+    },
+    {
+     "id_vf": "v10-07"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "Que no se pierda nada: espacio libre, fsck y el diario",
+   "archivo": "t10-4.mp4",
+   "duracion_min": 10.8,
+   "lecciones": [
+    "T10-6",
+    "T10-7"
+   ],
+   "test": [
+    {
+     "id_banco": "t10-13b-13"
+    },
+    {
+     "id_banco": "t10-13b-14"
+    },
+    {
+     "id_banco": "t10-13b-18"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v10-09"
+    },
+    {
+     "id_vf": "v10-10"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "Copia en escritura, instantáneas, VFS y caché; RAID, copias de seguridad y cifrado",
+   "archivo": "t10-5.mp4",
+   "duracion_min": 7.4,
+   "lecciones": [
+    "T10-8",
+    "T10-9"
+   ],
+   "test": [
+    {
+     "id_banco": "t10-c1-27"
+    },
+    {
+     "id_banco": "t10-13b-30"
+    },
+    {
+     "id_banco": "t10-13b-45"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v10-11"
+    },
+    {
+     "nueva": {
+      "afirmacion": "Un servidor con RAID 1 no necesita copias de seguridad, porque cada bloque está guardado en dos discos.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. RAID 1 sobrevive a la avería de un disco, pero repite en los dos discos, al instante, todo lo que se escribe: también un borrado por error, un fichero dañado por un programa o un ataque. Solo una copia de seguridad, guardada en otro sitio y de varios momentos (una completa y después incrementales), permite recuperar lo borrado. RAID protege de un disco roto; la copia, de los errores.",
+      "puntos_clave": [
+       "RAID 1 aguanta el fallo de un disco",
+       "Los borrados y errores se copian a los dos discos",
+       "Solo la copia de seguridad, en otro sitio y de otro momento, los deshace"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

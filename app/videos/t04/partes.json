@@ -1,0 +1,206 @@
+{
+ "tema": 4,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "Quién decide, con qué criterio y cuándo",
+   "archivo": "t04-1.mp4",
+   "duracion_min": 8.6,
+   "lecciones": [
+    "T4-1",
+    "T4-2",
+    "T4-3"
+   ],
+   "test": [
+    {
+     "id_banco": "t4-5a-06"
+    },
+    {
+     "id_banco": "t4-5a-12"
+    },
+    {
+     "id_banco": "t4-5a-21"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v4-09"
+    },
+    {
+     "id_vf": "v4-05"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "FIFO, turno rotatorio, SJF, SRT y HRN",
+   "archivo": "t04-2.mp4",
+   "duracion_min": 10.1,
+   "lecciones": [
+    "T4-4",
+    "T4-5"
+   ],
+   "test": [
+    {
+     "id_banco": "t4-5b-08"
+    },
+    {
+     "id_banco": "t4-5b-10"
+    },
+    {
+     "id_banco": "t4-5b-21"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v4-02"
+    },
+    {
+     "id_vf": "v4-07"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Colas multinivel, comparación y cómo resolver un problema",
+   "archivo": "t04-3.mp4",
+   "duracion_min": 7.2,
+   "lecciones": [
+    "T4-6",
+    "T4-7"
+   ],
+   "test": [
+    {
+     "id_banco": "t4-5b-24"
+    },
+    {
+     "id_banco": "t4-sp-03"
+    },
+    {
+     "id_banco": "t4-pb-02"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v4-10"
+    },
+    {
+     "nueva": {
+      "afirmacion": "Con turno rotatorio y un coste de cambio c, la fracción de tiempo perdida en cambios es siempre c / (q + c).",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. La fórmula supone que todos los turnos agotan el cuanto y que a cada turno le sigue un cambio. Si un proceso termina antes de agotarlo, o si al agotarlo no espera nadie y sigue sin cambio, la pérdida real es otra. Con A (4 unidades) y B (2), q = 2 y c = 1, se pierden 2 de 8 unidades, el 25 %, mientras que la fórmula da 1 / 3 ≈ 33 %.",
+      "puntos_clave": [
+       "La fórmula supone que todos los turnos agotan el cuanto",
+       "Contraejemplo: A(4), B(2), q = 2, c = 1 pierde 2 de 8 (25 %), no 33 %",
+       "El cambio se cobra solo al pasar a un proceso distinto"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "Planificar en sistemas reales: UNIX, CFS, EEVDF, tiempo real y varias unidades de proceso",
+   "archivo": "t04-4.mp4",
+   "duracion_min": 6,
+   "lecciones": [
+    "T4-8",
+    "T4-9"
+   ],
+   "test": [
+    {
+     "id_banco": "t4-6a-07"
+    },
+    {
+     "id_banco": "t4-6a-11"
+    },
+    {
+     "id_banco": "t4-6a-15"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v4-11"
+    },
+    {
+     "nueva": {
+      "afirmacion": "En CFS, un proceso con más peso acumula tiempo virtual más deprisa y por eso recibe menos tiempo de proceso.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. Cada tramo Δ suma Δ · 1024 / peso al tiempo virtual: con más peso avanza más despacio. Como CFS elige siempre al de menor tiempo virtual, el de más peso vuelve a ser elegido antes y recibe más tiempo: su peso entre la suma de pesos. Con X de peso 1024 e Y de peso 335, X recibe 1024 / 1359 ≈ 75,3 %.",
+      "puntos_clave": [
+       "tv += Δ · 1024 / peso: más peso, avance más lento",
+       "CFS elige el menor tiempo virtual",
+       "Cuota = peso / suma de pesos (75,3 % frente a 24,7 %)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "El problema de planificación del examen, paso a paso",
+   "archivo": "t04-5.mp4",
+   "duracion_min": 7.5,
+   "lecciones": [
+    "T4-10"
+   ],
+   "test": [
+    {
+     "nueva": {
+      "enunciado": "En el problema del examen (turno rotatorio con cuanto de 2 interrupciones de reloj, reloj cada 4 unidades desde el 0, rutinas de 1 unidad con prioridad IH > IR > IS, y el que vuelve de la E/S a la cabeza de la cola), en el instante 16 acaba la E/S de P1, interrumpe el reloj y P3 tiene pendiente la petición de su E/S. ¿Qué ocupa las unidades 16, 17 y 18, y cuándo vuelve a ejecutarse P1?",
+      "opciones": [
+       "IH en el 16, IR en el 17 e IS en el 18; P1 se ejecuta en el 19, porque entró a la cabeza de la cola",
+       "IR en el 16, IH en el 17 e IS en el 18; P1 se ejecuta en el 19, porque el reloj tiene la máxima prioridad",
+       "IH en el 16, IS en el 17 e IR en el 18; P2 se ejecuta en el 19, porque P1 vuelve al final de la cola",
+       "IS en el 16, IH en el 17 e IR en el 18; P1 se ejecuta en el 19, porque la IS del proceso en curso se atiende primero"
+      ],
+      "correcta": 0,
+      "explicacion": "Las tres rutinas pendientes se atienden una por unidad y por prioridad: IH (16), IR (17) e IS (18). La IH pone a P1 a la cabeza de la cola, como dice el enunciado, y como elegir forma parte de la rutina que deja libre la unidad de proceso, P1 se ejecuta en el 19. La E/S de P3 empieza al acabar su IS, en el 19."
+     }
+    },
+    {
+     "nueva": {
+      "enunciado": "En el mismo problema del examen, los procesos ocupan 17 unidades (7 de P1, 6 de P2 y 4 de P3), se tratan 15 rutinas de 1 unidad y P1 termina en el 31. ¿Cuál es la utilización de la unidad de proceso?",
+      "opciones": [
+       "17 / 32 = 53,1 %, porque las rutinas son trabajo del sistema y no de los procesos",
+       "32 / 32 = 100 %, porque la unidad de proceso no queda libre en ningún momento",
+       "17 / 31 = 54,8 %, porque el último instante con trabajo de un proceso es el 30",
+       "15 / 32 = 46,9 %, porque solo cuenta el tiempo que dedica el sistema a las rutinas"
+      ],
+      "correcta": 0,
+      "explicacion": "La traza dura 32 unidades (de 0 a 31, con la última IS en la 31). La utilización mide el tiempo dedicado a los procesos: 17 / 32 = 53,1 %. Sumar las rutinas daría el 100 %, que es el error de algunas soluciones que circulan. Comprobación: 17 + 15 = 32."
+     }
+    },
+    {
+     "id_banco": "t4-pb-18"
+    }
+   ],
+   "cortas": [
+    {
+     "nueva": {
+      "afirmacion": "En el problema del examen, el proceso que termina su E/S entra al final de la cola de listos, como en la regla general de la colección de problemas.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. El enunciado dice que el proceso que pasa de bloqueado a listo se sitúa al principio de la cola, y hay que aplicar la regla del enunciado. Por eso en el 25 se ejecuta P3, que volvió de la E/S en el 23, y no P2. Con el desbloqueado al final saldría otra traza: P1 terminaría en 28, P2 en 20 y P3 en 31, con F medio 26,33 en lugar de 28,33.",
+      "puntos_clave": [
+       "El enunciado manda: a la cabeza de la cola",
+       "Consecuencia: en el 25 se ejecuta P3, no P2",
+       "Con la regla general la traza cambia (F medio 26,33)"
+      ]
+     }
+    },
+    {
+     "nueva": {
+      "afirmacion": "En el problema del examen se tratan 15 interrupciones, así que hay 15 cambios de proceso.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. Se tratan 15 interrupciones (8 IR, 5 IS y 2 IH), pero solo hay 6 cambios de proceso sin contar la primera elección: P1 → P2 → P3 → P1 → P3 → P2 → P1. Tras muchas rutinas sigue el mismo proceso o no hay que elegir a nadie. Si se cuentan también los cambios de contexto salen 30, porque cada rutina guarda un contexto al entrar y restaura otro al salir.",
+      "puntos_clave": [
+       "15 interrupciones: 8 IR, 5 IS y 2 IH",
+       "6 cambios de proceso (P1, P2, P3, P1, P3, P2, P1)",
+       "Interrupción no implica cambio de proceso"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

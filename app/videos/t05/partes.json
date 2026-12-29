@@ -1,0 +1,167 @@
+{
+ "tema": 5,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "Qué es un hilo: lo propio, lo compartido y qué cuesta frente a un proceso",
+   "archivo": "t05-1.mp4",
+   "duracion_min": 6.9,
+   "lecciones": [
+    "T5-1",
+    "T5-2"
+   ],
+   "test": [
+    {
+     "id_banco": "t5-6b-04"
+    },
+    {
+     "id_banco": "t5-6b-07"
+    },
+    {
+     "id_banco": "t5-pf-21"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v5-01"
+    },
+    {
+     "id_vf": "v5-02"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Concurrencia, paralelismo y la ley de Amdahl",
+   "archivo": "t05-2.mp4",
+   "duracion_min": 7.1,
+   "lecciones": [
+    "T5-3",
+    "T5-4"
+   ],
+   "test": [
+    {
+     "id_banco": "t5-6b-16"
+    },
+    {
+     "id_banco": "t5-6b-28"
+    },
+    {
+     "id_banco": "t5-am-03"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v5-03"
+    },
+    {
+     "id_vf": "v5-04"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Hilos de usuario y de núcleo, los modelos M:1, 1:1 y M:N, y el 1:1 de Linux",
+   "archivo": "t05-3.mp4",
+   "duracion_min": 7.3,
+   "lecciones": [
+    "T5-5",
+    "T5-6"
+   ],
+   "test": [
+    {
+     "id_banco": "t5-6b-29"
+    },
+    {
+     "id_banco": "t5-6b-21"
+    },
+    {
+     "id_banco": "t5-mo-17"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v5-07"
+    },
+    {
+     "id_vf": "v5-10"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "Programar con hilos: Pthreads, Java, conjuntos de hilos e hilos virtuales",
+   "archivo": "t05-4.mp4",
+   "duracion_min": 9.7,
+   "lecciones": [
+    "T5-7",
+    "T5-8"
+   ],
+   "test": [
+    {
+     "id_banco": "t5-7a-05"
+    },
+    {
+     "id_banco": "t5-7a-17"
+    },
+    {
+     "id_banco": "t5-mo-18"
+    }
+   ],
+   "cortas": [
+    {
+     "nueva": {
+      "afirmacion": "Si en Sumatorio.java se llama a run() en lugar de start(), la suma sale mal.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. start() pide un hilo nuevo, que ejecuta run(). Llamar directamente a run() lo ejecuta en el hilo que llama, como un método cualquiera: el hilo de main hace los tramos uno tras otro y la suma sale bien. Lo que se pierde es el paralelismo, porque no se ha creado ningún hilo más.",
+      "puntos_clave": [
+       "start() crea el hilo; run() no",
+       "Con run() el hilo de main hace los tramos uno tras otro",
+       "El resultado es correcto; se pierde el paralelismo"
+      ]
+     }
+    },
+    {
+     "nueva": {
+      "afirmacion": "Un servicio recibe 4000 peticiones por segundo y cada una tarda 0,2 s, casi todo esperando a la red. Según la ley de Little hay unas 800 peticiones en curso a la vez, de modo que con un hilo por petición harían falta unos 800 hilos.",
+      "verdadera": true,
+      "respuesta_modelo": "Verdadera. La ley de Little dice que las peticiones en curso son L = λ · W, las llegadas por segundo por los segundos que dura cada una: 4000 × 0,2 = 800. Con un hilo de plataforma por petición, cada uno un hilo de núcleo con su pila, harían falta unos 800 hilos que pasan casi todo el tiempo esperando. Es el motivo de los hilos virtuales, las gorrutinas y las corrutinas.",
+      "puntos_clave": [
+       "L = λ · W",
+       "4000 × 0,2 = 800 peticiones en curso",
+       "Un hilo por petición: unos 800 hilos esperando"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "Condición de carrera y sección crítica",
+   "archivo": "t05-5.mp4",
+   "duracion_min": 8.3,
+   "lecciones": [
+    "T5-9"
+   ],
+   "test": [
+    {
+     "id_banco": "t5-7a-24"
+    },
+    {
+     "id_banco": "t5-7a-27"
+    },
+    {
+     "id_banco": "t5-ca-08"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v5-05"
+    },
+    {
+     "id_vf": "v5-06"
+    }
+   ]
+  }
+ ]
+}

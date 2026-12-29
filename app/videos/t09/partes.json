@@ -1,0 +1,167 @@
+{
+ "tema": 9,
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "El disco por dentro, el coste de un acceso y los primeros algoritmos: FCFS y SSTF",
+   "archivo": "t09-1.mp4",
+   "duracion_min": 7.7,
+   "lecciones": [
+    "T9-1",
+    "T9-2"
+   ],
+   "test": [
+    {
+     "id_banco": "t9-12a-05"
+    },
+    {
+     "id_banco": "t9-12a-10"
+    },
+    {
+     "id_banco": "t9-12a-14"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v9-03"
+    },
+    {
+     "id_vf": "v9-02"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Los barridos (SCAN, C-SCAN, LOOK y C-LOOK), cómo elegir y el disco de hoy",
+   "archivo": "t09-2.mp4",
+   "duracion_min": 8,
+   "lecciones": [
+    "T9-3",
+    "T9-4"
+   ],
+   "test": [
+    {
+     "id_banco": "t9-12a-22"
+    },
+    {
+     "id_banco": "t9-12a-26"
+    },
+    {
+     "id_banco": "t9-12a-29"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v9-05"
+    },
+    {
+     "id_vf": "v9-04"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "El SSD por dentro: FTL, recolección, amplificación, desgaste y TRIM",
+   "archivo": "t09-3.mp4",
+   "duracion_min": 7.6,
+   "lecciones": [
+    "T9-5",
+    "T9-6"
+   ],
+   "test": [
+    {
+     "id_banco": "t9-12b-07"
+    },
+    {
+     "id_banco": "t9-12b-30"
+    },
+    {
+     "id_banco": "t9-12b-14"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v9-09"
+    },
+    {
+     "id_vf": "v9-08"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "NVMe y los planificadores de E/S de Linux",
+   "archivo": "t09-4.mp4",
+   "duracion_min": 7.3,
+   "lecciones": [
+    "T9-7"
+   ],
+   "test": [
+    {
+     "id_banco": "t9-12b-25"
+    },
+    {
+     "id_banco": "t9-12b-24"
+    },
+    {
+     "id_banco": "t9-12b-27"
+    }
+   ],
+   "cortas": [
+    {
+     "nueva": {
+      "afirmacion": "Una lectura que supera su plazo de 0,5 s en mq-deadline se atiende en ese mismo instante, interrumpiendo el lote de peticiones que se estaba sirviendo.",
+      "verdadera": false,
+      "respuesta_modelo": "Falsa. mq-deadline atiende por sector creciente en lotes de hasta 16 peticiones de una misma dirección, y sus plazos (0,5 s para lecturas y 5 s para escrituras, por omisión) son blandos: solo se miran entre lotes. La lectura vencida pasa delante al terminar el lote en curso, no lo interrumpe.",
+      "puntos_clave": [
+       "Lotes de hasta 16 peticiones por sector creciente",
+       "Plazos por omisión: 0,5 s lectura y 5 s escritura",
+       "Los plazos se miran entre lotes: la vencida va al acabar el lote"
+      ]
+     }
+    },
+    {
+     "nueva": {
+      "afirmacion": "Si nadie lo cambia, Linux da el planificador mq-deadline a un disco SATA y ningún planificador (none) a un SSD NVMe.",
+      "verdadera": true,
+      "respuesta_modelo": "Verdadera. Según elevator_get_default() (núcleo 6.8), un dispositivo con una sola cola hardware, como los SATA, recibe mq-deadline, y uno con varias colas, como los NVMe, recibe none. En un NVMe cada unidad de proceso tiene su par de colas y reordenar por posición apenas gana, así que decidir costaría más de lo que ahorra. Se comprueba en /sys/block/…/queue/scheduler, con el activo entre corchetes.",
+      "puntos_clave": [
+       "Una cola hardware → mq-deadline",
+       "Varias colas (NVMe) → none",
+       "En un SSD ordenar por posición apenas gana"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "RAID: tiras, espejos, paridad y reconstrucción",
+   "archivo": "t09-5.mp4",
+   "duracion_min": 8.2,
+   "lecciones": [
+    "T9-8",
+    "T9-9"
+   ],
+   "test": [
+    {
+     "id_banco": "t9-c2-05"
+    },
+    {
+     "id_banco": "t9-c2-16"
+    },
+    {
+     "id_banco": "t9-c2-26"
+    }
+   ],
+   "cortas": [
+    {
+     "id_vf": "v9-11"
+    },
+    {
+     "id_vf": "v9-12"
+    }
+   ]
+  }
+ ]
+}
