@@ -1,8 +1,11 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sudo aprobar</title>
 <meta name="theme-color" content="#300a24">
 <script>/* aspecto guardado (Ajustes > Aspecto), antes de pintar */try{var L=JSON.parse(localStorage.getItem("sudoaprobar-v2-look")||"{}"),r=document.documentElement;["relief","corners","font","size","motion"].forEach(function(k){if(typeof L[k]==="string"&&/^[a-z]+$/.test(L[k]))r.setAttribute("data-"+k,L[k]);});}catch(e){}</script>
-<link rel="preload" href="nx/fuentes/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="nx/fuentes/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* precarga de las letras; con file:// no hace falta (van incrustadas, ver fuentes-locales.css) */if(location.protocol!=="file:")document.write('<link rel="preload" href="nx/fuentes/geist-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="nx/fuentes/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>')</script>
 <style>
 /* Layout: barra de terminal fija (prompt = tu nivel) + pestañas. Inicio = panel de mando; Ruta = camino de lecciones en zigzag por práctica;
    las lecciones se abren a pantalla completa con barra de progreso y pie de corrección. Mundo visual: sudo aprobar (naranja y berenjena, cristal). */
@@ -1135,6 +1138,7 @@ body{font-size:1rem;background:linear-gradient(170deg,var(--bg1) 0,var(--bg) 34r
 <link rel="stylesheet" href="nx/nx-f.css">
 <link rel="stylesheet" href="nx/nx-g.css">
 <link rel="stylesheet" href="nx/nx-h.css">
+<script>/* abierta con doble clic (file://): Chrome y Edge no cargan las letras desde archivos, se usan incrustadas (tools/fuentes_locales.js) */if(location.protocol==="file:")document.write('<link rel="stylesheet" href="nx/fuentes-locales.css">')</script>
 
 <a class="skip" href="#main">Saltar al contenido</a>
 <div class="topbar">

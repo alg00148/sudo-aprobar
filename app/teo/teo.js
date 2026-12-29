@@ -345,7 +345,10 @@ const vModo = t => { const m = T().vmod; return m && typeof m === 'object' && m[
 const vLee = (t, n) => { const o = T().vid, x = o && typeof o === 'object' ? o[t + '-' + n] : null; return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; };
 const vRec = (t, n) => { const o = tVid().vid, k = t + '-' + n; if (!o[k] || typeof o[k] !== 'object' || Array.isArray(o[k])) o[k] = {}; return o[k]; };
 const jget = u => typeof fetch !== 'function' ? Promise.resolve(null) : fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-const vidIdx = () => VID.ix !== undefined ? Promise.resolve(VID.ix) : VID.ip || (VID.ip = jget('videos/indice.json').then(j => (VID.ix = j && j.temas && typeof j.temas === 'object' && !Array.isArray(j.temas) ? j.temas : null)));
+/* videos/videos.js (tools/videos_indice.js) trae el índice y las partes en un <script>, que también carga con file:// (doble clic en index.html);
+   si no está, se leen indice.json y partes.json con fetch */
+const vjs = () => VID.sp || (VID.sp = new Promise(res => { const s = document.createElement('script'); s.src = 'videos/videos.js'; s.onload = () => res(window.SA_VID); s.onerror = () => { s.remove(); res(null); }; document.head.appendChild(s); }).then(x => x && typeof x === 'object' && x.temas && typeof x.temas === 'object' && !Array.isArray(x.temas) ? x : null));
+const vidIdx = () => VID.ix !== undefined ? Promise.resolve(VID.ix) : VID.ip || (VID.ip = vjs().then(x => x ? x : jget('videos/indice.json')).then(j => (VID.ix = j && j.temas && typeof j.temas === 'object' && !Array.isArray(j.temas) ? j.temas : null)));
 const vstr = (x, max) => typeof x === 'string' ? x.slice(0, max || 4000) : '';
 /* lo que llega de los archivos es texto: se escapa. Las preguntas propias de los vídeos llevan el sello «Nuevo» */
 const vNuevo = () => '<div class="t-src">' + sello('nu') + '</div>';
@@ -361,7 +364,7 @@ function limpiaPartes(j, t, mp4s) {
   return ps.length ? ps : null;
 }
 const vidTema = t => vidIdx().then(ix => { const e = ix && ix[t]; if (!e || !idx(t)) return null; if (t in VID.p) return VID.p[t];
-  return VID.pp[t] || (VID.pp[t] = jget('videos/t' + N2(t) + '/partes.json').then(j => (VID.p[t] = limpiaPartes(j, t, Array.isArray(e.mp4) ? e.mp4 : [])))); });
+  return VID.pp[t] || (VID.pp[t] = vjs().then(x => x && x.partes && x.partes[t] ? x.partes[t] : jget('videos/t' + N2(t) + '/partes.json')).then(j => (VID.p[t] = limpiaPartes(j, t, Array.isArray(e.mp4) ? e.mp4 : [])))); });
 const vLoc = (t, p) => 'videos/t' + N2(t) + '/' + p.archivo;
 /* en la beta los .mp4 van como adjuntos (/_blob/<id>, ver tools/videos_indice.js); si no hay url o falla, la copia local */
 const vUrl = (t, p) => { const e = VID.ix && VID.ix[t], u = e && e.url && typeof e.url === 'object' ? e.url[p.archivo] : null; return typeof u === 'string' && /^\/_blob\/[0-9a-f]{32}$/.test(u) ? u : vLoc(t, p); };

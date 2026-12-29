@@ -3,9 +3,7 @@ beta/
 beta_files.json
 backup/
 
-# vídeos: muy pesados para git (usa Git LFS o publícalos aparte)
-*.mp4
-app/videos/
+# mapas de adjuntos de los artifacts (los vídeos sí van en app/videos/)
 videos-blob.json
 videos-blob-publico.json
 

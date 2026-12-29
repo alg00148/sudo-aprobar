@@ -98,43 +98,45 @@ Todo se guarda en el `localStorage` del navegador. No hay cuentas, no hay servid
 
 ---
 
-## Cómo instalarla
+## Cómo abrirla
 
-No hay que compilar nada: es HTML, CSS y JavaScript sin dependencias.
+No hay que instalar ni compilar nada: es HTML, CSS y JavaScript sin dependencias.
 
-1. Descarga o clona el repositorio.
-2. Sirve la carpeta `app/` con cualquier servidor web estático. La app carga sus datos con `fetch`, así que abrir `index.html` con doble clic no basta. Con Python:
+1. Descarga el repositorio (botón **Code › Download ZIP** en GitHub) y descomprímelo, o clónalo con git.
+2. Abre la carpeta `app/` y haz doble clic en **`index.html`**. Se abre en tu navegador (Edge, Chrome, Firefox o Safari) y funciona sin internet, con los vídeos incluidos.
 
-   ```sh
-   python -m http.server 8000 --directory app
-   ```
+Las letras van dentro de la app (`app/nx/fuentes/`). Lo único que se carga de internet, si hay conexión, es la animación de confeti al completar algo.
 
-3. Abre <http://localhost:8000> en un navegador actual: Edge, Chrome, Firefox o Safari.
+El progreso de cada persona se guarda en su navegador. Si un día prefieres servirla como web (por ejemplo, para abrirla desde el móvil en tu red), vale cualquier servidor estático:
 
-Las letras vienen con la app (`app/nx/fuentes/`), así que no se carga nada de internet.
+```sh
+python -m http.server 8000 --directory app
+```
 
 ### Versión para publicar
 
-`node tools/prepara_beta.js <carpeta>` copia `app/` en otra carpeta, completa la cabecera de `index.html` y prepara los vídeos.
+`node tools/prepara_beta.js <carpeta>` copia `app/` en otra carpeta, pone el título de la versión publicada y prepara los vídeos para servirlos como adjuntos.
 
-### Añadir vídeos
+### Vídeos
 
-Los vídeos son opcionales. Sin ellos, el modo Vídeo no aparece.
+Los 50 vídeos de teoría están en el repositorio, en `app/videos/`: una carpeta por tema (`t01/` … `t10/`) con sus `.mp4` (`t01-1.mp4`, `t01-2.mp4`…) y un `partes.json` que dice qué lecciones sustituye cada parte y qué preguntas lleva. Cada vídeo ocupa menos de 32 MB, por debajo del límite de 100 MB por archivo de GitHub.
 
-1. Crea una carpeta por tema, `videos/t01/`, `videos/t02/`…, con los `.mp4` (`t01-1.mp4`, `t01-2.mp4`…) y un `partes.json`:
+Para añadir o cambiar un vídeo:
+
+1. Copia el `.mp4` en la carpeta de su tema, por ejemplo `app/videos/t03/t03-2.mp4`, y añade o corrige su parte en `app/videos/t03/partes.json`:
 
    ```json
    {
-    "tema": 1,
+    "tema": 3,
     "partes": [
      {
-      "n": 1,
-      "titulo": "Qué es un sistema operativo",
-      "archivo": "t01-1.mp4",
-      "duracion_min": 10.7,
-      "lecciones": ["T1-1", "T1-2"],
-      "test": [{ "id_banco": "t1-1b-01" }, { "nueva": { "enunciado": "…", "opciones": ["…"], "correcta": 0, "explicacion": "…" } }],
-      "cortas": [{ "id_vf": "v1-01" }, { "nueva": { "afirmacion": "…", "verdadera": true, "respuesta_modelo": "…", "puntos_clave": ["…"] } }]
+      "n": 2,
+      "titulo": "Suspender un proceso",
+      "archivo": "t03-2.mp4",
+      "duracion_min": 9.4,
+      "lecciones": ["T3-3", "T3-4"],
+      "test": [{ "id_banco": "t3-3b-24" }, { "nueva": { "enunciado": "…", "opciones": ["…", "…"], "correcta": 0, "explicacion": "…" } }],
+      "cortas": [{ "id_vf": "v3-08" }, { "nueva": { "afirmacion": "…", "verdadera": true, "respuesta_modelo": "…", "puntos_clave": ["…"] } }]
      }
     ]
    }
@@ -142,15 +144,13 @@ Los vídeos son opcionales. Sin ellos, el modo Vídeo no aparece.
 
    `id_banco` e `id_vf` apuntan a preguntas que ya están en la app; `nueva` es una pregunta propia del vídeo.
 
-2. Genera el índice que lee la app:
+2. Actualiza el índice con una sola orden, desde la raíz del repositorio:
 
    ```sh
-   node tools/videos_indice.js ruta/a/videos app
+   node tools/videos_indice.js
    ```
 
-   El script deja en `app/videos/` los `partes.json`, los `.mp4` (hasta 32 MiB cada uno) y un `indice.json`, y avisa si una pregunta citada no existe.
-
-**No subas los `.mp4` a git.** GitHub rechaza los archivos de más de 100 MB, y todos los vídeos juntos ocupan unos 600 MB. Usa Git LFS o publícalos aparte (por ejemplo, como adjuntos de una *release*) y genera el índice al desplegar.
+   Rehace `app/videos/videos.js` (lo que lee la app, también al abrirla con doble clic) e `indice.json`, y avisa si falta un vídeo o si una pregunta citada no existe.
 
 ---
 
@@ -167,7 +167,7 @@ Los vídeos son opcionales. Sin ellos, el modo Vídeo no aparece.
 ## Estructura
 
 ```
-app/                 la web (lo que se sirve)
+app/                 la web: doble clic en app/index.html
   index.html         cabecera y estructura de la app
   app.js             Prácticas: navegación, lecciones, preguntas, exámenes, ajustes
   shell.js, bash.js  la terminal simulada
@@ -181,6 +181,7 @@ app/                 la web (lo que se sirve)
                      vf.js (cortas), ej.js (generadores), ej-datos.js (ejercicios), w.js (esquemas)
   nx/                capa de diseño, componentes y letras (nx/fuentes)
   dz/                capa de diseño: fondo, barra y botones
+  videos/            los 50 vídeos por tema, sus partes.json y el índice (videos.js)
 tools/               generadores y pruebas
 diseno/              informes de auditoría y contraste
 ```
@@ -206,39 +207,6 @@ Todas se lanzan desde la raíz del repositorio.
 | `tools/sin_fuentes.mjs` | Que la web no cite procedencias. Sale con 1 si encuentra algo | `node tools/sin_fuentes.mjs app` |
 
 Las pruebas de navegador usan `playwright-core` (`npm install playwright-core` en una carpeta aparte) con Microsoft Edge o con el Chromium de Playwright.
-
----
-
-## `.gitignore` propuesto
-
-```gitignore
-# lo que se genera para publicar
-beta/
-beta_files.json
-backup/
-
-# vídeos: muy pesados para git (usa Git LFS o publícalos aparte)
-*.mp4
-app/videos/
-videos-blob.json
-
-# material de trabajo local, no se publica
-fuentes/
-cobertura/
-pendiente/
-PROMPT_*.md
-ESTADO*.md
-INVESTIGACION.md
-FORMATO_TEORIA.md
-
-# capturas y restos de las pruebas
-diseno/capturas-*/
-diseno/ronda*/
-diseno/ref*/
-*.png
-node_modules/
-*.stackdump
-```
 
 ---
 
