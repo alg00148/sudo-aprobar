@@ -245,4 +245,4 @@ node_modules/
 ## Licencias
 
 - **Letras**: Bricolage Grotesque, DM Sans, Geist, Geist Mono, JetBrains Mono, Lexend, Manrope, Plus Jakarta Sans, Source Sans 3, Syne y Unbounded tienen la licencia SIL Open Font License 1.1. El texto de cada licencia está en `app/nx/fuentes/`.
-- **Código**: licencia pendiente de elegir.
+- **Código**: licencia MIT. El texto está en [`LICENSE`](LICENSE).
