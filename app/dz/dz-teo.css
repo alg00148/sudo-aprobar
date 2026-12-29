@@ -1,0 +1,143 @@
+/* dz-teo.css — capa de diseño, fase 2: Teoría y reproductor de lecciones. */
+
+/* ---------- inicio: anillo de temas ---------- */
+.dz-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem 1.6rem;align-items:center;
+  margin:.4rem 0 1.2rem;padding:1.2rem 1.4rem 0;border-radius:28px;background:#1c0616;color:#fbe9e2;box-shadow:0 24px 50px -30px rgba(48,10,36,.9)}
+.dz-hero>*{position:relative;z-index:1}.dz-hero>.dz-hor{position:absolute;z-index:0;opacity:.95}
+.dz-hcen{position:relative;width:100%;max-width:15rem;aspect-ratio:1;margin:auto}
+.dz-anillo{width:100%;height:100%;overflow:visible}
+.dz-arc{cursor:pointer}
+.dz-arc path{fill:none;stroke-linecap:round}
+.dz-pista{stroke:rgba(255,255,255,.12);stroke-width:13}
+.dz-lleno{stroke:var(--c);stroke-width:13;stroke-dasharray:0 200;transition:stroke-dasharray 1.2s var(--dz-ease),stroke-width .35s var(--dz-rebote),filter .3s}
+.dz-hero.va .dz-lleno{stroke-dasharray:var(--p) 200}
+.dz-arc.cero .dz-lleno{opacity:0}
+.dz-arc:nth-child(2) .dz-lleno{transition-delay:.05s}.dz-arc:nth-child(3) .dz-lleno{transition-delay:.1s}.dz-arc:nth-child(4) .dz-lleno{transition-delay:.15s}.dz-arc:nth-child(5) .dz-lleno{transition-delay:.2s}.dz-arc:nth-child(6) .dz-lleno{transition-delay:.25s}.dz-arc:nth-child(7) .dz-lleno{transition-delay:.3s}.dz-arc:nth-child(8) .dz-lleno{transition-delay:.35s}.dz-arc:nth-child(9) .dz-lleno{transition-delay:.4s}.dz-arc:nth-child(10) .dz-lleno{transition-delay:.45s}
+.dz-toque{stroke:transparent;stroke-width:30}
+.dz-arc text{fill:rgba(251,233,226,.6);font:700 11px var(--f-mono);text-anchor:middle;dominant-baseline:middle;transition:fill .25s}
+.dz-arc.on .dz-pista{stroke:rgba(255,255,255,.22)}.dz-arc.on .dz-lleno,.dz-arc.on .dz-pista{stroke-width:18}.dz-arc.on .dz-lleno{filter:drop-shadow(0 0 6px var(--c))}.dz-arc.on text{fill:#fff}
+.dz-centro{position:absolute;inset:22%;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}
+.dz-cifra{font:700 clamp(2.2rem,8vw,3rem)/1 var(--f-display);font-variant-numeric:tabular-nums}
+.dz-centro .dz-cu{position:absolute;top:28%;right:14%;font-weight:700;opacity:.7}
+.dz-qu{max-width:8.5rem;color:rgba(251,233,226,.75);font-size:.78rem;line-height:1.25;margin-top:.25rem}
+.dz-hlado{display:grid;gap:.35rem;align-content:center}
+.dz-ojo{margin:0;font:600 .8rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:#ffb08a}
+.dz-dias{margin:0;font:700 clamp(1.6rem,5vw,2.4rem)/1.05 var(--f-display)}.dz-dias b{font-variant-numeric:tabular-nums;color:#ffd2bb}
+.dz-pista-txt{margin:0;color:rgba(251,233,226,.7);font-size:.88rem}
+.dz-cinta{grid-column:1/-1;margin:0 -1.4rem;height:4.2rem;pointer-events:none}
+.dz-cinta svg{width:100%;height:100%;overflow:visible}
+.dz-cfondo{fill:none;stroke:rgba(255,138,92,.9);stroke-width:30;stroke-linecap:round}
+.dz-cinta text{fill:#300a24;font:700 15px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;dominant-baseline:middle}
+.t-tema.dz-luz{background:var(--surface2)}
+@media (max-width:640px){
+  .dz-hero{grid-template-columns:1fr;padding:1rem 1rem 0;text-align:center}.dz-hlado{justify-items:center}.dz-hcen{max-width:13.5rem}.dz-cinta{margin:0 -1rem}
+}
+
+/* ---------- tarjetas de modo: cristal con luz que sigue al puntero ---------- */
+.dz .t-modo{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;border:1px solid var(--dz-cristal-borde);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--surface2) 70%,transparent));
+  box-shadow:inset 0 1px 0 var(--dz-brillo),0 10px 26px -18px rgba(48,10,36,.55);transition:transform .4s var(--dz-rebote),box-shadow .35s var(--dz-ease),border-color .3s}
+.dz .t-modo::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(18rem circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%)}
+.dz .t-modo:hover,.dz .t-modo:focus-within{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:inset 0 1px 0 var(--dz-brillo),0 18px 34px -20px color-mix(in srgb,var(--accent) 70%,transparent)}
+.dz .t-modo:hover::before,.dz .t-modo:focus-within::before{opacity:1}
+.dz .t-modo.pri{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.dz .t-tarea{border-radius:16px}
+.dz .t-bar{border-radius:999px;overflow:hidden}.dz .t-bar i{border-radius:999px;background:linear-gradient(90deg,var(--aub),var(--accent))}
+.dz .t-tema{border-radius:14px;transition:background-color .25s}
+
+/* ---------- tema: horizonte en la cabecera ---------- */
+.dz-tcab{position:relative;isolation:isolate;overflow:hidden;margin-bottom:1.2rem;padding:1.4rem 1.4rem 1.2rem;border-radius:28px;background:#1c0616;color:#fbe9e2;min-height:11rem;display:grid;align-content:end}
+.dz-tcab>*{position:relative;z-index:1}.dz-tcab>.dz-hor{position:absolute;z-index:0}
+.dz-tcab .title{color:#fff;text-shadow:0 2px 20px rgba(28,6,22,.7)}.dz-tcab .lead{color:rgba(251,233,226,.85)}.dz-tcab .eyebrow{color:#ffb08a}
+.dz-tcab .t-dom b{color:#fff}.dz-tcab .t-bar{background:rgba(255,255,255,.15)}
+
+/* ---------- navegación de Teoría: dock que crece / pestañas que se abren ---------- */
+.dz-dock .tab{gap:.4rem}
+.dz-dock .dz-ic{display:block;width:18px;height:18px;flex:none;transition:transform .35s var(--dz-rebote)}
+@media (min-width:641px){
+  .dz-dock .tab{transition:transform .35s var(--dz-rebote),color .3s}
+  .dz-dock .tab:hover{transform:translateY(-2px) scale(1.08)}.dz-dock .tab:hover .dz-ic{transform:scale(1.18)}
+  .dz-dock .tab:has(+ .tab:hover),.dz-dock .tab:hover + .tab{transform:scale(1.03)}
+}
+@media (max-width:640px){
+  .dz-dock{justify-content:space-between;overflow:hidden!important}
+  .dz-dock .tab{flex:0 0 auto!important;flex-direction:row!important;min-width:2.5rem;padding:.3rem .45rem!important;font-size:.78rem!important;transition:color .3s}
+  .dz-dock .dz-ic{width:22px;height:22px}
+  .dz-dock .dz-et{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .45s var(--dz-ease),opacity .3s}
+  .dz-dock .tab[aria-selected="true"] .dz-et{max-width:6rem;opacity:1;margin-left:.15rem}
+}
+
+/* ---------- opciones que se rellenan ---------- */
+.dz .opt{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;border-bottom-width:2px}
+.dz .opt::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--dz-ease);background:var(--dz-of,var(--info-soft))}
+.dz .opt[aria-pressed="true"]::before,.dz .opt.right::before,.dz .opt.wrong::before{transform:scaleX(1)}
+.dz .opt[aria-pressed="true"],.dz .opt.right,.dz .opt.wrong{background:var(--surface)}
+.dz .opt.right{--dz-of:var(--ok-soft)}.dz .opt.wrong{--dz-of:var(--bad-soft)}
+.dz .opt .k{transition:background-color .3s,color .3s,border-color .3s,transform .35s var(--dz-rebote)}
+.dz .opt[aria-pressed="true"] .k{background:var(--info);border-color:var(--info);color:var(--surface);transform:scale(1.08)}
+.dz .opt.right .k{background:var(--ok);border-color:var(--ok);color:var(--surface)}.dz .opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+
+/* ---------- selector de estado (verdadera / falsa), tarjetas seleccionables y filtros ---------- */
+.dz .t-ver{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface2);box-shadow:inset 0 1px 3px rgba(48,10,36,.15)}
+.dz .t-ver .chip{border:0;border-radius:999px;background:none;transition:background-color .35s var(--dz-ease),color .3s,transform .35s var(--dz-rebote)}
+.dz .t-ver .chip::before{content:"";display:inline-block;width:.55rem;height:.55rem;margin-right:.45rem;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .3s,transform .35s var(--dz-rebote)}
+.dz .t-ver .chip[aria-pressed="true"]{color:#fff;transform:scale(1.03)}.dz .t-ver .chip[aria-pressed="true"]::before{opacity:1;transform:scale(1.25)}
+.dz .t-ver .chip:first-child[aria-pressed="true"]{background:var(--ok)}.dz .t-ver .chip:last-child[aria-pressed="true"]{background:var(--bad)}
+.dz .t-plantb{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;padding-right:2.8rem;transition:border-color .3s,transform .35s var(--dz-rebote),box-shadow .35s}
+.dz .t-plantb::after{content:"";position:absolute;top:.85rem;right:.85rem;width:1.3rem;height:1.3rem;border-radius:50%;border:2px solid var(--line);transition:all .35s var(--dz-rebote)}
+.dz .t-plantb[aria-pressed="true"]{box-shadow:0 10px 24px -16px color-mix(in srgb,var(--accent) 80%,transparent)}
+.dz .t-plantb[aria-pressed="true"]::after{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/70% no-repeat;transform:scale(1.1)}
+.dz .t-plantb:hover{transform:translateY(-2px)}
+.dz .t-sel .chip{transition:background-color .3s,border-color .3s,color .3s,transform .35s var(--dz-rebote),padding .3s}
+.dz .t-sel .chip::before{content:"+";display:inline-block;width:.9em;margin-right:.2rem;font-weight:700;opacity:.55;transition:transform .35s var(--dz-rebote),opacity .3s}
+.dz .t-sel .chip[aria-pressed="true"]::before{content:"✓";opacity:1;transform:rotate(360deg)}
+.dz .t-sel .chip:active{transform:scale(.94)}
+
+/* ---------- resultado: anillo y minigráfica ---------- */
+.dz-res{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.2rem;align-items:center}
+.dz-res>*:not(.dz-nota):not(.dz-mini){grid-column:2}.dz-res>.t-gran{grid-row:1}
+.dz-nota{grid-column:1;grid-row:1/span 2;position:relative;width:7.5rem;height:7.5rem}
+.dz-nota svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dz-nota circle{fill:none;stroke-width:10;stroke-linecap:round}
+.dz-rp{stroke:var(--surface2)}.dz-rl{stroke:var(--c,var(--accent));stroke-dasharray:var(--p) 200;transition:stroke-dasharray 1.3s var(--dz-ease)}
+.dz-nota>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.dz-nota b{font:700 1.9rem/1 var(--f-display);font-variant-numeric:tabular-nums}.dz-nota small{color:var(--muted)}
+.dz-mini{grid-column:1/-1;grid-row:3;display:flex;align-items:center;gap:.7rem}.dz-mini svg{width:10rem;height:2.8rem;overflow:visible}.dz-mini small{color:var(--muted)}
+.dz-ma{fill:color-mix(in srgb,var(--accent) 16%,transparent)}.dz-ml{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:dz-traza 1.2s var(--dz-ease) .3s forwards}
+.dz-mini circle{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+@keyframes dz-traza{to{stroke-dashoffset:0}}
+@media (max-width:640px){.dz-res{grid-template-columns:1fr}.dz-res>*:not(.dz-nota):not(.dz-mini){grid-column:1}.dz-res>.t-gran{grid-row:auto}.dz-nota{grid-column:1;grid-row:auto;margin:auto}.dz-mini{grid-row:auto;justify-content:center}}
+
+/* ---------- reproductor: pasos con puntos y tarjeta de lectura ---------- */
+.dz-conp{display:flex;align-items:center;background:none!important;overflow:visible!important}
+.dz-conp>i{display:none!important}
+.dz-dots{display:none}
+.dz-conp .dz-dots{display:flex;align-items:center;gap:4px;width:100%}
+.dz-dots span{flex:1 1 0;height:8px;min-width:4px;border-radius:999px;background:var(--surface3);transition:background-color .35s,flex-grow .45s var(--dz-rebote),transform .35s var(--dz-rebote)}
+.dz-dots span.h{background:var(--accent)}
+.dz-dots span.a{flex-grow:3;background:linear-gradient(90deg,var(--accent),#ffb08a);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}
+.dz #player .learn{max-width:64ch;padding:1.1rem 1.3rem;border-radius:20px;border:1px solid var(--dz-cristal-borde);background:linear-gradient(170deg,var(--surface),color-mix(in srgb,var(--surface2) 60%,var(--surface)));
+  box-shadow:inset 0 1px 0 var(--dz-brillo),0 14px 30px -24px rgba(48,10,36,.6);line-height:1.68;font-size:1.03rem}
+.dz #player .learn>p:first-child{font-size:1.08rem}
+
+/* ---------- pie del reproductor: horizonte que sube con los aciertos ---------- */
+.dz-pie{position:relative;isolation:isolate;overflow:hidden}
+.dz-pie>.dz-pie-x,.dz-pie>.pfoot-in{position:relative;z-index:1}
+.dz-pie>.dz-hor{z-index:0;top:auto;bottom:0;height:70%;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 40%,#000 60%,transparent 82%);mask-image:linear-gradient(90deg,transparent 18%,#000 40%,#000 60%,transparent 82%)}
+.dz-pie.dz-pie-on>.dz-hor{opacity:.55}
+:root[data-theme="dark"] .dz-pie.dz-pie-on>.dz-hor{opacity:.8}
+
+/* ---------- sin movimiento ---------- */
+@media (prefers-reduced-motion:reduce){.dz-lleno,.dz-rl{transition:none}.dz-ml{animation:none;stroke-dashoffset:0}}
+:root[data-motion="reduce"] .dz-ml{animation:none;stroke-dashoffset:0}
+
+/* ---------- Prácticas (fase 3): ruta con raíl de puntos ---------- */
+.dz .path.dz-conriel{position:relative;gap:1.6rem}
+.dz-riel{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}
+.dz .path.dz-conriel>.node{z-index:1}
+.dz-rb,.dz-rh{fill:none;stroke-linecap:round;stroke-width:8;stroke-dasharray:0 14}
+.dz-rb{stroke:var(--line)}
+.dz-rh{stroke:var(--accent);animation:dz-fluye 1.4s linear infinite}
+@keyframes dz-fluye{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.dz-rh{animation:none}}
+:root[data-motion="reduce"] .dz-rh{animation:none}

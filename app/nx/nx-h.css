@@ -1,0 +1,170 @@
+/* nx-h.css · fase H: arreglos de la auditoría de botones y formatos (tools/auditoria.mjs).
+   Solo capa de diseño: no cambia la lógica ni los guardados. Cada bloque dice qué fallo medido arregla. */
+
+/* «←Tema 1»: el enlace de vuelta es inline-flex y el espacio final del ::before se perdía; ahora va con margen */
+:root #v-teoria>.linkbtn::before,:root #v-teoria[data-v="corta"]>.linkbtn::before{content:"←";margin-right:.42em}
+
+/* selector «Lecciones | Vídeo»: la elegida no se distinguía (los dos botones salían blancos, como chips).
+   Ahora es como el de Prácticas | Teoría: carril tenue y píldora naranja que se desliza */
+:root #v-teoria .seg.nx-segv{position:relative;isolation:isolate;padding:4px;gap:2px;background:color-mix(in srgb,var(--fg) 7%,transparent);box-shadow:inset 0 1px 2px rgba(48,10,36,.12)}
+:root #v-teoria .seg.nx-segv>button.chip{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;border:0!important;color:color-mix(in srgb,var(--fg) 72%,transparent);font-family:var(--f-display);font-weight:640;display:inline-flex;align-items:center;justify-content:center}
+:root #v-teoria .seg.nx-segv>button.chip[aria-pressed="true"]{color:#2b0a21}
+:root #v-teoria .seg.nx-segv>.nx-pil2{z-index:0;background:linear-gradient(180deg,#ffa476,#ff7a3d);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px -8px rgba(233,84,32,.8)}
+:root #v-teoria .seg.nx-segv:not(.nx-desl)>button.chip[aria-pressed="true"]{background:linear-gradient(180deg,#ffa476,#ff7a3d)!important}
+
+/* botones flex cuyo texto quedaba a la izquierda (text-align:center no centra un hijo anónimo de un flex) */
+:root #v-teoria .t-test .seg.nx-segn>button,:root .palbtn{justify-content:center}
+@media (min-width:761px){:root .topbar .palbtn{padding-inline:.8rem}}
+
+/* repaso rápido: en las tarjetas de fórmulas, trampas y vocabulario la definición iba en una columna de 78 px
+   (la rejilla de dos columnas de teo.css dentro de una tarjeta de 300 px); ahora va debajo del término */
+:root #v-teoria .t-hoja dl>div{display:block}
+
+/* repaso rápido: «Tapar respuestas» se estiraba a todo el ancho de la tarjeta y sin título dejaba una columna vacía de 200 px */
+:root #v-teoria .t-cfg>.chip{justify-self:start}
+:root #v-teoria .t-cfg:not(:has(>h3)){grid-template-columns:minmax(0,1fr)}
+
+/* recorrido de Prácticas (inicio): el nombre de la unidad se cortaba con «…» («Virtualización e instalación de…») */
+:root .nx-pa-tx small{display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:break-word}
+
+/* el aviso de nivel nuevo, mientras se desvanece (.out, 220 ms), ya no captura los toques */
+.lvlup.out{pointer-events:none}
+
+/* cabecera del reproductor: el título de la lección se cortaba con «…» (28vw); ahora cabe en dos líneas */
+:root .pinfo{white-space:normal;overflow:visible;max-width:clamp(16rem,32vw,30rem);font-size:.86rem;line-height:1.25}
+:root .pinfo>span:last-child{overflow:visible;text-overflow:clip}
+
+/* chuleta: las órdenes largas salían de su tarjeta */
+:root .cmdc pre.cmdx{white-space:break-spaces;overflow-wrap:anywhere}
+
+/* examen de Prácticas: la casilla de la pregunta actual no cambiaba al recibir el foco del teclado */
+:root .sdc:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* destinos pequeños: las fuentes de la explicación (24 px) y los botones de la barra del terminal (22 px) */
+:root .t-src a{display:inline-flex;align-items:center;min-height:32px}
+:root .termbar button{min-height:32px;padding:.2rem .7rem;font-size:.8rem}
+
+/* letra mínima de 12 px (había textos de 11,5–11,8 px) */
+:root :is(.nx-logo-s,.palbtn kbd,.nx-rangos .rank,.nx-ca-pes,.qbar span,.rswarn,.opt .you){font-size:max(.75rem,12px)}
+
+/* portada en móvil: con la letra ancha (Unbounded, «mezcla») «Prácticas» medía 417 px y abría scroll horizontal en 375 px */
+@media (max-width:600px){:root .nx-hero .nx-titulo{font-size:min(14.5vw,4.2rem);overflow-wrap:anywhere}}
+
+/* diagrama de Gantt paso a paso (w.js): en un tramo estrecho la etiqueta («E/S», «12») no cabía y salía cortada;
+   ahora se oculta cuando el tramo no la admite (el color del tramo y la leyenda dicen qué es) */
+:root .tw-pista i{container-type:inline-size}
+@container (max-width:26px){.tw-pista i.es>span{display:none}}
+@container (max-width:15px){.tw-pista i>span{display:none}}
+
+/* buscador (Ctrl K): en la lista con scroll los elementos se encogían y la descripción de dos líneas pisaba al siguiente */
+:root .plist>.pitem{flex-shrink:0}
+
+/* ejercicios: nombres largos («multiprogramación») salían de la tarjeta estrecha del móvil */
+:root #v-teoria .nx-ej-nom{overflow-wrap:anywhere;hyphens:auto}
+
+/* simulacro en curso: el título de la cabecera fija se cortaba con «…» por 2 px */
+:root .t-ehead>span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+
+/* resueltas de Prácticas: rutas y órdenes largas de la explicación salían de su caja */
+:root .rssol .exp,:root .rssol .exp code{overflow-wrap:anywhere}
+
+/* cabecera del reproductor: el bloque de título puede encogerse en vez de empujar la barra fuera de la ventana */
+:root .phead .pinfo{flex:0 1 auto;min-width:0}
+
+/* letras anchas (Unbounded, Syne) en móvil: el título del tema y la etiqueta de las fichas de la portada se salían */
+@media (max-width:600px){
+  :root:is([data-font="unbounded"],[data-font="syne"]) .t-cab .title{font-size:min(2rem,7.4vw);overflow-wrap:anywhere;hyphens:auto}
+  :root .homemos>.stile .lbl{font-size:clamp(12px,3.4vw,.85rem);letter-spacing:-.01em;overflow-wrap:anywhere;hyphens:auto}
+  :root .t-epie .btn.ghost{padding-inline:14px}
+}
+
+/* pantallas muy estrechas (≤ 360 px): la barra superior medía 346 px y el dock 342 px en 320, así que la racha
+   y la pestaña activa se salían. Se aprietan márgenes y, en el dock, la activa se queda solo con su icono
+   (el nombre sigue disponible para lectores de pantalla). */
+@media (max-width:360px){
+  :root .topbar-in{gap:4px;padding-inline:8px}
+  :root .nx-logo{padding-right:2px}
+  :root .topbar .mundo button{padding-inline:9px;font-size:.9rem}
+  :root .stats{gap:2px}
+  :root .stats .dz-tema{width:44px;min-width:44px}
+  :root .topbar #streakStat,:root .topbar .stats .stat{padding-inline:7px}
+  :root .topbar nav.tabs .tab,:root .topbar nav.tabs .nx-mas{min-width:46px;padding-inline:11px}
+  :root .topbar nav.tabs .tab[aria-selected="true"] .nx-et,:root .topbar nav.tabs .nx-mas.on .nx-et{display:inline-block;max-width:0;margin-left:0;overflow:hidden;opacity:0}
+  :root .nx-mas.on{gap:0}
+  :root .pback{padding-inline:.55rem}
+}
+/* reproductor: «← Concepto» no debe encogerse por debajo de su texto */
+:root .phead .pback{flex:none}
+
+/* terminal en móvil: el indicador largo (alumno@so-lab01:~/VirtualBox VMs/Ubuntu24$) dejaba la caja de la orden en 4 px
+   y empujaba la página de lado; ahora el indicador parte en líneas y la orden ocupa la línea siguiente si hace falta */
+:root .termline{flex-wrap:wrap;row-gap:.15rem}
+:root .termline .pr{white-space:normal;overflow-wrap:anywhere;min-width:0}
+:root .termline input{flex:1 1 9ch;min-width:9ch}
+:root .termhint{padding:0 .8rem .6rem;white-space:normal;overflow-wrap:anywhere}
+:root .termout{overflow-x:auto;overflow-wrap:anywhere;white-space:break-spaces}
+:root .termbar>span{min-width:0;overflow-wrap:anywhere}
+
+/* textos con rutas y órdenes largas (resumen de la lección, pasos del ejercicio, enunciados del examen, chuleta) */
+:root .player .recap li,:root .player .recap li code,:root #v-teoria .t-pasos li,:root #v-teoria .nx-ej-hoja p,:root .sdq .qtxt,:root .sdq .qtxt code,:root .rsmodel p,:root .nx-carpeta>b{overflow-wrap:anywhere}
+:root .cmdc pre.cmdsyn{white-space:break-spaces;overflow-wrap:anywhere}
+
+/* anatomía de «ls -l» (P03): las etiquetas bajo cada campo estaban a 10,9 px */
+:root .lsline small{font-size:max(.75rem,12px)}
+/* terminal: la línea de la orden es el destino que se toca en el móvil; 40 px de alto */
+:root .termline input{min-height:40px}
+
+/* botones con flecha: en filas estrechas la flecha se encogía a 0 px pero su hueco seguía, y el texto quedaba descentrado */
+:root :is(.btn,.linkbtn) :is(.dz-fa,.nx-fi){flex-shrink:0}
+/* filtros de Resueltas: el punto de color de cada práctica estaba en el marcado pero sin estilo (ocupaba hueco y no se veía) */
+:root .filters.rsf .chip i{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--c);flex:none}
+
+/* resultado del simulacro (y cualquier lista de temas con barra) en el móvil: misma colocación que la lista de lecciones
+   (número a la izquierda, nombre y barra debajo, recuento a la derecha); antes la barra caía en una fila vacía y el texto
+   quedaba 6 px por encima del centro */
+@media (max-width:620px){
+  :root #v-teoria .t-tema:has(.t-bar){grid-template-columns:44px minmax(0,1fr) auto;row-gap:6px}
+  :root #v-teoria .t-tema:has(.t-bar)>b{grid-row:1/3;grid-column:1}
+  :root #v-teoria .t-tema:has(.t-bar)>span:not(.t-bar){grid-column:2;grid-row:1}
+  :root #v-teoria .t-tema:has(.t-bar)>.t-bar{grid-column:2;grid-row:2;width:100%}
+  :root #v-teoria .t-tema:has(.t-bar)>em{grid-column:3;grid-row:1/3}
+}
+
+/* simulador de P01: la casilla con su texto medía 22 px de alto en el móvil */
+:root .simbox label.small{display:inline-flex;align-items:center;gap:.45rem;min-height:32px}
+
+/* 320 px: en la cabecera del reproductor «← Concepto» se queda en la flecha (el nombre accesible sigue siendo el texto),
+   así el botón de sonido no queda recortado; en las tarjetas la flecha de «Repasar» se oculta; las fichas de la portada
+   ganan algo de ancho interior */
+@media (max-width:360px){
+  :root .phead .pback{font-size:0;gap:0;width:44px;padding:0;justify-content:center}
+  :root .phead .pback::before{content:"←";font-size:1.15rem}
+  :root .homemos>.stile{padding-inline:.5rem}
+}
+@media (max-width:400px){:root #v-tarjetas .fcard + .row .btn .dz-fa{display:none}}
+/* chuleta: rutas largas en la explicación de cada orden */
+:root .cmdc p,:root .cmdc p code{overflow-wrap:anywhere}
+
+/* Gantt paso a paso: la marca naranja del instante actual tapaba la cifra del eje cuando coincidían (contraste 1,8:1) */
+:root .tw-eje span{top:4px;z-index:1;padding:0 .2em;border-radius:4px;background:var(--surface);line-height:1.25}
+/* y la última cifra del eje salía cortada por el borde derecho: la primera se alinea a la izquierda y la última a la derecha */
+:root .tw-eje span:first-child{transform:translateX(-.2em)}
+:root .tw-eje span:last-of-type{transform:translateX(calc(-100% + .2em))}
+/* (la regla de 12 px de arriba perdía contra «:root .topbar .palbtn kbd» de nx.css) */
+:root .topbar .palbtn kbd{font-size:max(.75rem,12px)}
+
+/* títulos largos en el móvil (sobre todo con «Tamaño del texto: Grande»): una palabra que no cabía se partía sin guion
+   («aprovechamient/o»). Con lang="es" en <html> el navegador ya puede cortar con guion por sílabas */
+@media (max-width:600px){
+  :root :is(#pInner,.t-cab,.nx-cab) :is(h1,h2,h3,.title){hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4}
+  /* y como no todos los navegadores traen el diccionario de guiones, el título del paso se limita al ancho:
+     a 8,2vw una palabra de 15 letras («aprovechamiento») cabe entera en 320–375 px */
+  :root .player .steph{font-size:clamp(1.45rem,8.2vw,1.9rem)}
+  :root .player .result .steph{font-size:clamp(1.9rem,10vw,2.4rem)}
+}
+
+/* con «Tamaño del texto: Grande» la cabecera del reproductor tampoco cabe en 375–440 px: la misma solución que en 320 */
+@media (max-width:440px){
+  :root[data-size="grande"] .phead .pback{font-size:0;gap:0;width:44px;padding:0;justify-content:center}
+  :root[data-size="grande"] .phead .pback::before{content:"←";font-size:1.15rem}
+}

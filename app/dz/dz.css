@@ -1,0 +1,120 @@
+/* dz.css — capa de diseño de sudo aprobar, fase 1 (bases, entrada, barra y botones). Opción A «Horizonte».
+   Va después de los estilos de la app y solo pisa lo necesario. Menos recto: botones en píldora, cristal y luz naranja y berenjena. */
+:root{
+  --dz-ease:cubic-bezier(.22,1,.36,1); --dz-rebote:cubic-bezier(.34,1.56,.64,1);
+  --dz-glow:color-mix(in srgb,var(--accent) 55%,transparent);
+  --dz-cristal:color-mix(in srgb,var(--surface) 62%,transparent); --dz-cristal-borde:color-mix(in srgb,var(--fg) 14%,transparent);
+  --dz-brillo:rgba(255,255,255,.55);
+}
+:root[data-theme="dark"]{--dz-brillo:rgba(255,255,255,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dz-brillo:rgba(255,255,255,.14)}}
+
+/* ---------- barra superior ---------- */
+.dz .topbar{background:linear-gradient(180deg,var(--term) 0%,color-mix(in srgb,var(--term) 88%,#5e2750) 100%)}
+.dz .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,138,92,.0) 10%,rgba(255,138,92,.75) 50%,rgba(255,138,92,0) 90%,transparent);opacity:.7}
+/* constancia: la racha como cápsula con la llama viva */
+.dz #streakStat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.12rem .6rem .12rem .45rem}
+.dz #streakStat svg{transform-origin:50% 90%;animation:dz-llama 2.6s ease-in-out infinite}
+@keyframes dz-llama{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.08,.95) rotate(-3deg)}60%{transform:scale(.96,1.06) rotate(2deg)}}
+
+/* lente de cristal: Prácticas / Teoría */
+.dz-mundo{position:relative;isolation:isolate;background:rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.dz-mundo button{position:relative;z-index:1;background:none!important;transition:color .35s var(--dz-ease)!important}
+.dz-mundo button[aria-pressed="true"]{color:var(--term)!important}
+.dz-len{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:999px;pointer-events:none;
+  background:radial-gradient(120% 90% at 30% 15%,#ffd2bb 0%,#ffa476 38%,var(--term-accent) 70%,#e2622f 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -2px 4px rgba(120,30,10,.35),0 3px 12px rgba(255,138,92,.45);
+  transition:transform .55s var(--dz-rebote),width .45s var(--dz-ease)}
+.dz-len.va{animation:dz-lente .55s var(--dz-ease)}
+@keyframes dz-lente{0%{scale:1 1}35%{scale:1.18 .82}70%{scale:.96 1.05}100%{scale:1 1}}
+
+/* píldora que se desliza en las pestañas (sustituye al subrayado) */
+.dz-tabs{isolation:isolate}
+.dz-tabs .tab{position:relative;z-index:1;border-bottom-color:transparent!important;border-radius:999px;transition:color .3s var(--dz-ease)}
+.dz-tabs .tab[aria-selected="true"]{color:var(--term-fg)}
+.dz .tabind{display:none!important}
+.dz-pil{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:999px;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(255,138,92,.28),rgba(255,138,92,.14));box-shadow:inset 0 0 0 1px rgba(255,138,92,.45),0 0 16px rgba(255,138,92,.18);
+  transition:transform .5s var(--dz-rebote),width .4s var(--dz-ease),height .4s var(--dz-ease),opacity .2s}
+.dz-tabs .tab:not([aria-selected="true"]):hover{color:var(--term-fg);background:rgba(255,255,255,.05)}
+@media (max-width:640px){
+  .dz-tabs .tab{border-radius:14px}
+  .dz-tabs .tab[aria-selected="true"]{background:none!important;color:var(--term-accent)}
+  .dz-pil{border-radius:14px}
+}
+
+/* interruptor claro / oscuro */
+.dz-tema{flex:none;border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;min-height:2.25rem}
+.dz-pista{position:relative;width:3.1rem;height:1.6rem;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35);transition:background-color .4s var(--dz-ease)}
+.dz-bola{position:absolute;top:.15rem;left:.15rem;width:1.3rem;height:1.3rem;border-radius:50%;display:grid;place-items:center;color:#7a2a07;
+  background:radial-gradient(circle at 35% 30%,#fff4c9,#ffc36b 60%,#ff9a3c);box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .5s var(--dz-rebote),background .4s}
+.dz-bola svg{position:absolute;width:.9rem;height:.9rem;transition:opacity .3s,transform .5s var(--dz-ease)}
+.dz-bola svg:last-child{opacity:0;transform:rotate(-60deg) scale(.6)}
+.dz-tema[aria-checked="true"] .dz-pista{background:rgba(94,39,80,.75)}
+.dz-tema[aria-checked="true"] .dz-bola{transform:translateX(1.5rem);color:#300a24;background:radial-gradient(circle at 35% 30%,#fff,#e7d6f0 60%,#b99ad0)}
+.dz-tema[aria-checked="true"] .dz-bola svg:first-child{opacity:0;transform:rotate(90deg) scale(.6)}
+.dz-tema[aria-checked="true"] .dz-bola svg:last-child{opacity:1;transform:none}
+.dz-tema:focus-visible{outline:2px solid var(--term-accent);outline-offset:3px;border-radius:999px}
+/* el cambio de tema se abre en círculo desde el interruptor */
+.dz-vt::view-transition-old(root){animation:none}
+.dz-vt::view-transition-new(root){animation:dz-circ .55s var(--dz-ease)}
+@keyframes dz-circ{from{clip-path:circle(0 at var(--dz-x,90%) var(--dz-y,2rem))}to{clip-path:circle(150vmax at var(--dz-x,90%) var(--dz-y,2rem))}}
+
+/* ---------- botones ---------- */
+.dz .btn{border-radius:999px;transition:transform .25s var(--dz-rebote),box-shadow .3s var(--dz-ease),background-color .3s,border-color .3s,color .3s,background-position .45s var(--dz-ease)}
+.dz .btn.big{border-radius:999px}
+.dz .btn:hover:not(:disabled){filter:none;transform:translateY(-1px)}
+.dz .btn:active:not(:disabled){transform:translateY(1px) scale(.96)}
+/* principal: se rellena de brasa desde la izquierda y deja una sombra de luz, no un canto duro */
+.dz .btn.acc,.dz .btn.okb,.dz .btn.kob{--dz-c:var(--accent);--dz-f:color-mix(in srgb,var(--dz-c) 74%,#300a24);
+  background-color:var(--dz-c);background-image:linear-gradient(90deg,var(--dz-f) 0 50%,transparent 50% 100%);background-size:205% 100%;background-position:100% 0;background-repeat:no-repeat;
+  box-shadow:0 6px 18px -8px color-mix(in srgb,var(--dz-c) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.28)}
+.dz .btn.okb{--dz-c:var(--ok)}.dz .btn.kob{--dz-c:var(--bad)}
+.dz .btn.acc:hover:not(:disabled),.dz .btn.okb:hover:not(:disabled),.dz .btn.kob:hover:not(:disabled),.dz .btn.acc:focus-visible{background-position:0 0;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--dz-c) 95%,transparent),inset 0 1px 0 rgba(255,255,255,.28)}
+.dz .btn.acc:active:not(:disabled),.dz .btn.okb:active:not(:disabled),.dz .btn.kob:active:not(:disabled){box-shadow:0 2px 8px -4px color-mix(in srgb,var(--dz-c) 85%,transparent)}
+.dz .btn:disabled{box-shadow:none;background-image:none}
+/* borde iluminado: la acción grande gira una luz por su borde al pasar o enfocar */
+@property --dz-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.dz .btn.big.acc:not(.heroCTA){position:relative;isolation:isolate}
+.dz .btn.big.acc:not(.heroCTA)::after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:conic-gradient(from var(--dz-a),transparent 0 62%,#ffd2bb 78%,#fff 84%,#ffb08a 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.dz .btn.big.acc:not(.heroCTA):hover:not(:disabled)::after,.dz .btn.big.acc:not(.heroCTA):focus-visible::after{opacity:1;animation:dz-gira 2.2s linear infinite}
+@keyframes dz-gira{to{--dz-a:360deg}}
+/* botón de flecha: la flecha entra al pasar y empuja hacia delante */
+.dz-fa{display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin-left:.05rem;margin-right:-.2rem;overflow:hidden}
+.dz-fa svg{width:100%;height:100%;transition:transform .4s var(--dz-ease)}
+.dz .btn.dz-fl:hover:not(:disabled) .dz-fa svg,.dz .btn.dz-fl:focus-visible .dz-fa svg{animation:dz-flecha .55s var(--dz-ease)}
+@keyframes dz-flecha{0%{transform:none}45%{transform:translateX(120%)}46%{transform:translateX(-120%)}100%{transform:none}}
+/* secundario: botón de cristal */
+.dz .btn.ghost{background-color:var(--dz-cristal);background-image:linear-gradient(115deg,transparent 30%,var(--dz-brillo) 48%,transparent 62%);background-size:250% 100%;background-position:120% 0;background-repeat:no-repeat;
+  border-color:var(--dz-cristal-borde);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 1px 0 var(--dz-brillo),0 4px 14px -10px rgba(48,10,36,.5)}
+.dz .btn.ghost:hover:not(:disabled){background-color:color-mix(in srgb,var(--surface2) 80%,transparent);background-position:-30% 0;border-color:color-mix(in srgb,var(--accent) 45%,var(--dz-cristal-borde))}
+.dz .cta .btn.ghost,.dz .hero .btn.heroGhost{--dz-cristal:rgba(255,255,255,.07);--dz-cristal-borde:rgba(255,255,255,.22);--dz-brillo:rgba(255,255,255,.16)}
+.dz .cta .btn:not(.ghost){--dz-c:var(--term-accent)}
+
+/* ---------- entrada: horizonte ---------- */
+.dz-hor{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;image-rendering:auto}
+.dz-ent{isolation:isolate;background:#1c0616!important}
+.dz-ent .ent-in{position:relative;z-index:1}
+.dz-ent .ent-in h1{text-shadow:0 2px 24px rgba(48,10,36,.6)}
+.dz-ent .ent-op button{position:relative;overflow:hidden;min-height:12rem;border-radius:26px;border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px -24px rgba(0,0,0,.8);transition:transform .45s var(--dz-rebote),border-color .3s,background-color .3s,box-shadow .4s var(--dz-ease)}
+.dz-ent .ent-op button:hover,.dz-ent .ent-op button:focus-visible{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border-color:rgba(255,190,150,.65);color:#fff;transform:translateY(-4px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 50px -22px rgba(255,118,56,.55)}
+.dz-ent .ent-op button:hover span,.dz-ent .ent-op button:focus-visible span{color:rgba(255,255,255,.9)}
+.dz-ent .ent-op button:focus-visible{outline:2px solid #ffd2bb;outline-offset:3px}
+.dz-ir{display:inline-flex;align-items:center;gap:.4rem;margin-top:auto;font-style:normal;font-weight:700;color:#ffd2bb;opacity:.75;transition:opacity .3s,gap .35s var(--dz-ease)}
+.dz-ir svg{width:1.1em;height:1.1em}
+.dz-ent .ent-op button:hover .dz-ir,.dz-ent .ent-op button:focus-visible .dz-ir{opacity:1;gap:.75rem}
+/* telón: al elegir, el horizonte sube y se desvanece */
+.dz-telon{position:fixed;inset:0;z-index:95;pointer-events:none;background:#1c0616;transition:opacity .75s var(--dz-ease) .1s,transform .8s var(--dz-ease)}
+.dz-telon.va{opacity:0;transform:translateY(-6%)}
+
+/* ---------- sin movimiento ---------- */
+@media (prefers-reduced-motion:reduce){.dz #streakStat svg,.dz-len.va,.dz .btn.big.acc::after{animation:none!important}.dz-telon{display:none}}
+:root[data-motion="reduce"] .dz-telon{display:none}
+:root[data-motion="reduce"] #streakStat svg{animation:none}
+/* fase 4: rejilla de puntos de la entrada, por encima del horizonte y por debajo del contenido */
+.dz-ent>.dz-rej{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}

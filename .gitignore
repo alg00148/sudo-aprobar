@@ -1,0 +1,30 @@
+# lo que se genera para publicar
+beta/
+beta_files.json
+backup/
+
+# vídeos: muy pesados para git (usa Git LFS o publícalos aparte)
+*.mp4
+app/videos/
+videos-blob.json
+videos-blob-publico.json
+
+# material de trabajo local, no se publica
+fuentes/
+cobertura/
+pendiente/
+tools/txt/
+PROMPT_*.md
+ESTADO*.md
+INVESTIGACION.md
+FORMATO_TEORIA.md
+diseno/*.md
+diseno/auditoria/*antes*
+
+# capturas y restos de las pruebas
+diseno/capturas-*/
+diseno/ronda*/
+diseno/ref*/
+*.png
+node_modules/
+*.stackdump

@@ -1,0 +1,59 @@
+Auditoría de botones y formatos · fase H · DESPUÉS de los arreglos (app/ con nx-h.css, 29-12-2026)
+casos: esc, mov, m320, grande, osc, movosc, calma, letras
+
+POR CASO (pantallas · fallos · avisos · errores)
+  esc       5619       0     531    0   
+  mov       5829       0    3336    0   
+  m320      5858       0    3368    0   
+  grande    5832       0    3328    0   
+  osc        778       0     229    0   
+  movosc     797       0     876    0   
+  calma      797       0     875    0   
+  letras     648       0     594    0   
+  total    26158       0   13137    0
+
+FALLOS POR TIPO
+  errores    0
+
+FALLOS AGRUPADOS (veces · tipo · elemento · ejemplo · medida · casos · pantallas distintas)
+
+ERRORES
+
+AVISOS AGRUPADOS
+  3158× pulsación · div.termbar > button · «reiniciar» · 94×32 px (< 40) · mov,m320,grande,movosc,calma
+  2645× pulsación · div.nx-dots > button.nx-dot · «Ir al apartado 1» · 26×26 px (< 40) · mov,m320,grande,movosc,calma,letras
+  2426× pulsación · div.nx-dots > button.nx-dot.ko · «Ir al apartado 1» · 26×26 px (< 40) · mov,m320,grande,movosc,calma
+  2426× pulsación · div.nx-dots > button.nx-dot.ok · «Ir al apartado 1» · 26×26 px (< 40) · mov,m320,grande,movosc,calma
+  1141× pulsación · div.t-src > a · «Sesión 1b, diapositiva 10» · 162×32 px (< 40) · mov,m320,grande,movosc,calma
+  1006× letra · button#palBtn.palbtn > kbd · «Ctrl K» · letra de 11.8 px · esc,osc,letras
+   104× pulsación · span.nx-est.nx-est-ok > button.nx-est-b · «Sin empezar» · 143×32 px (< 40) · mov,m320,grande,movosc,calma,letras
+    64× pulsación · details.panel.more > summary · «Logros 0 de 30» · 303×33 px (< 40) · mov,m320,grande,movosc,calma,letras
+    45× pulsación · div.tiles > button.tile · «A» · 37×44 px (< 40) · mov,m320,grande
+    30× pulsación · div.tiles.answer > button.tile · «D» · 37×44 px (< 40) · mov,m320,grande
+    27× pulsación · div.sheet.center > button.sheetx · «✕» · 32×39 px (< 40) · mov,m320,grande,movosc,calma
+    22× solape · div.nx-abanico.nx-ab-ok > button.nx-ab-c · «05 Hilos 0 % dominado» · se cruza 23×160 px con div.nx-abanico.nx-ab-ok > button.nx-ab-c «06 Gestión de memoria 0 » · esc,mov,m320,grande,osc,movosc,calma
+    14× solape · div.nx-abanico.nx-ab-ok > button.nx-ab-c.activa · «07 Memoria virtual 0 % dominado · abiert» · se cruza 20×143 px con div.nx-abanico.nx-ab-ok > button.nx-ab-c «08 Gestión de entrada/sa» · esc,mov,m320,grande,osc,movosc,calma
+    12× recortado · div.nx-abanico.nx-ab-ok > button.nx-ab-c · «05 Hilos 0 % dominado» · su contenedor div.nx-abanico.nx-ab-ok deja ver 89 % · esc,m320,osc
+     5× pulsación · span.mchip.m0 > button.nx-est-b · «Sin empezar» · 139×32 px (< 40) · mov,m320,grande,movosc,calma
+     4× pulsación · div.seg.nx-desl > button · «Tipo 1 · bare metal» · 158×36 px (< 40) · mov,m320
+     3× pulsación · label.small > input · «on» · 309×32 px (< 40) · mov,m320,grande
+     3× pulsación · div.sdfoot-in > button#sdNext.btn.nx-avanza · «→» · 37×52 px (< 40) · m320
+     2× pulsación · svg > g · «Tema 3 · Gestión de procesos · 0 %3» · 38×61 px (< 40) · m320
+
+NOTAS
+- Pasada completa sobre app/ con nx/nx-h.css enlazado (= beta 1798509715-348c). mov, m320 y grande se partieron en tres
+  procesos cada uno (lecciones de Teoría, lecciones de Prácticas y el resto) y se unen aquí. 26 158 pantallas, 0 fallos,
+  0 errores.
+- Tres retoques de nx-h.css son posteriores a parte de estas pasadas y se comprobaron con pasadas dirigidas, todas a 0:
+  la cifra del eje del Gantt (contraste), el título del paso del reproductor en el móvil y el «← Concepto» con texto
+  Grande (las lecciones de grande se repitieron enteras), y la letra de 12 px del kbd «Ctrl K» (esc, aviso).
+- Avisos que se dejan, con su motivo:
+  · puntos de apartado de los ejercicios (.nx-dot, 26×26): navegación secundaria; los apartados se recorren también con
+    Anterior/Siguiente y con los campos.
+  · enlaces a la fuente (.t-src a), «reiniciar» del terminal, «Sin empezar», «Logros», ✕ de las hojas: 32–39 px, por
+    encima del mínimo de 24 (WCAG 2.5.8) y por debajo de 40, que es solo la recomendación.
+  · abanico del repaso rápido (.nx-abanico): las cartas se solapan a propósito (es una baraja abierta); marcado como
+    intencionado en EXCEPCIONES de la herramienta, igual que los enlaces dentro de un párrafo.
+- Contraste: tools/contraste.mjs ampliado con 8 pantallas (tema 9, test en curso y con fallo, confirmación de entrega,
+  ejercicio difícil y con fallo, parte de vídeo hecha, lección de Prácticas con terminal): 172 combinaciones, 0 fallos
+  (diseno/contraste/faseH.txt).

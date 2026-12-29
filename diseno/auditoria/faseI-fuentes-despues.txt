@@ -1,0 +1,16 @@
+sin_fuentes: app, beta · 2026-12-29
+0 hallazgos
+
+Por tipo:
+
+Por archivo:
+
+Excepciones aplicadas:
+  /^nx\/fuentes\/OFL-[\w-]+\.txt$/ · /./ → licencia OFL de las letras: el texto de la licencia y la web del proyecto de la letra
+  /^teo\// · /\b(?:la|una|de la|en la) foto\b|«foto»/i → en teoría «foto» es una instantánea del sistema de ficheros (copia en escritura): contenido
+  /^(?!teo\/)/ · /gui[oó]n de postinstalaci|todos los guiones|una foto de la m[aá]quina virtual/i → en prácticas: «guion» de postinstalación (un script), «guiones» como signos y la instantánea de una máquina virtual
+  /^(?!teo\/)/ · /\.\/\w+ fotos \d|"fotos \d"|\bfotos (?:ocupa|es un directorio|\d{3}-\d{3})|guardar en PDF/ → en prácticas: «fotos» es un directorio de los ejemplos de bash, y «guardar en PDF» es el botón de imprimir de la app
+  /./ · /cuaderno de errores/i → el cuaderno de errores es una función de la app
+  /./ · /\bslides?\b.*(?:carrusel|slider|transform|translate)|(?:carrusel|slider)[^\n]*\bslides?\b/i → carrusel de la interfaz (slide en CSS/JS), no son diapositivas
+
+Hallazgos:

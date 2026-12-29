@@ -1,0 +1,541 @@
+/* nx-d.css — rediseño, fase D: letra con carácter, cristal en vez de bloques planos y más respuesta al puntero.
+   Va detrás de nx-c.css. Las piezas interactivas las pone nx-d.js; aquí está su aspecto y el estado sin movimiento. */
+
+/* ================= LETRA ================= */
+/* todas OFL y servidas con la app (nx/fuentes, licencias OFL-*.txt); sólo se descarga la pareja que se usa */
+@font-face{font-family:"Bricolage Grotesque";src:url(fuentes/bricolage-grotesque-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";src:url(fuentes/bricolage-grotesque-latin-ext.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Sans";src:url(fuentes/dm-sans-latin.woff2) format("woff2");font-weight:100 1000;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";src:url(fuentes/dm-sans-latin-ext.woff2) format("woff2");font-weight:100 1000;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Unbounded";src:url(fuentes/unbounded-latin.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Unbounded";src:url(fuentes/unbounded-latin-ext.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";src:url(fuentes/manrope-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";src:url(fuentes/manrope-latin-ext.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Syne";src:url(fuentes/syne-latin.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Syne";src:url(fuentes/syne-latin-ext.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fuentes/plus-jakarta-sans-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fuentes/plus-jakarta-sans-latin-ext.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Lexend";src:url(fuentes/lexend-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Lexend";src:url(fuentes/lexend-latin-ext.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";src:url(fuentes/jetbrains-mono-latin.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";src:url(fuentes/jetbrains-mono-latin-ext.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* cifras alineadas en todo lo que se cuenta, se compara o cambia */
+:root :is(.kpi b,.lbox b,.t-gran,.t-des b,.stat b,.ringwrap b,.cnt,.rkpis b,.sdtime,#sdTime,.sdc,.nx-num,.nx-ca-n,.nx-an-n,.t-tema>b,.t-tema>em,.p3n,.chip small,.tbl td,.nx-ej-n,.nx-res-n,.nx-dots,.pinfo,.t-dia,.nx-ring-n,input[inputmode="decimal"],.sdn,.t-reloj,time){font-variant-numeric:tabular-nums}
+:root :is(h1,h2,h3,h4,.title,.nx-titulo,.nx-h1){font-optical-sizing:auto}
+/* Bricolage: títulos con su tamaño óptico grande y algo más de peso */
+:root[data-font="bricolage"] :is(h1,h2,.title,.nx-h1,.nx-titulo){font-weight:780;letter-spacing:-.045em}
+/* Mezcla (por defecto): el estilo de Unbounded solo en los títulos grandes; subtítulos, tarjetas y texto siguen en Bricolage + DM Sans, que es lo cómodo */
+:root:not([data-font]) :is(h1,h2,.title,.nx-h1,.nx-titulo),:root[data-font="mezcla"] :is(h1,h2,.title,.nx-h1,.nx-titulo){font-family:"Unbounded","Bricolage Grotesque",system-ui,sans-serif;font-weight:620;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+:root:not([data-font]) main .nx-cab :is(h2.title,.title),:root[data-font="mezcla"] main .nx-cab :is(h2.title,.title){font-size:clamp(1.8rem,1rem + 3vw,3.8rem)}
+:root:not([data-font]) .nx-h1,:root[data-font="mezcla"] .nx-h1{font-size:clamp(2.4rem,1.3rem + 4.6vw,5.6rem)}
+/* en móvil, palabras largas como «Almacenamiento» no caben a 32 px en Unbounded: título algo menor y, en último caso, corte de palabra */
+:root:not([data-font]) :is(h1,h2,.title,.nx-titulo),:root[data-font="mezcla"] :is(h1,h2,.title,.nx-titulo){overflow-wrap:break-word}
+@media (max-width:600px){:root:not([data-font]) .t-cab .title,:root[data-font="mezcla"] .t-cab .title{font-size:min(2rem,7.4vw)}}
+/* Unbounded es muy ancha: títulos algo más pequeños y menos apretados */
+:root[data-font="unbounded"] :is(h1,h2,h3,h4,.title,.nx-titulo,.nx-h1){letter-spacing:-.025em;font-weight:640}
+:root[data-font="unbounded"] main .nx-cab :is(h2.title,.title){font-size:clamp(1.9rem,1rem + 3.2vw,4rem)}
+:root[data-font="unbounded"] .nx-h1{font-size:clamp(2.6rem,1.4rem + 5vw,6rem)}
+:root[data-font="unbounded"] :is(.mode h4,.t-modo b,.sdcta h3,.rqcard h3){letter-spacing:-.02em;font-size:max(1.05rem,.86em)}
+:root[data-font="syne"] :is(h1,h2,h3,.title,.nx-titulo,.nx-h1){letter-spacing:-.03em;font-weight:760}
+
+/* ================= FONDO: el cristal necesita algo detrás ================= */
+body::before{content:"";position:fixed;inset:-8vmax;z-index:-1;pointer-events:none;
+  background:radial-gradient(38vmax 28vmax at 88% 6%,rgba(255,138,92,.17),transparent 70%),radial-gradient(42vmax 34vmax at 4% 78%,rgba(94,39,80,.11),transparent 72%),radial-gradient(30vmax 24vmax at 55% 52%,rgba(255,196,168,.10),transparent 72%)}
+:root[data-theme="dark"] body::before{background:radial-gradient(38vmax 28vmax at 88% 6%,rgba(255,122,61,.13),transparent 70%),radial-gradient(42vmax 34vmax at 4% 78%,rgba(211,156,197,.10),transparent 72%),radial-gradient(30vmax 24vmax at 55% 52%,rgba(120,40,90,.16),transparent 72%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:radial-gradient(38vmax 28vmax at 88% 6%,rgba(255,122,61,.13),transparent 70%),radial-gradient(42vmax 34vmax at 4% 78%,rgba(211,156,197,.10),transparent 72%),radial-gradient(30vmax 24vmax at 55% 52%,rgba(120,40,90,.16),transparent 72%)}}
+
+/* ================= CRISTAL: tarjetas y superficies ================= */
+:root{
+  --nx-vidrio:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+  --nx-vidrio-luz:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(94,39,80,.09),0 1px 2px rgba(48,10,36,.05),0 22px 44px -30px rgba(48,10,36,.42);
+  --nx-vidrio-hover:inset 0 1px 0 #fff,inset 0 0 0 1px color-mix(in srgb,var(--accent) 38%,transparent),0 2px 4px rgba(48,10,36,.05),0 28px 50px -28px rgba(48,10,36,.5);
+  --nx-aurora:radial-gradient(120% 90% at 100% 0%,rgba(255,122,61,.34),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(211,156,197,.20),transparent 60%),linear-gradient(160deg,#41112f,#2a0820 70%);
+  --nx-aurora-luz:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.08),0 28px 54px -30px rgba(48,10,36,.95);
+}
+:root[data-theme="dark"]{--nx-vidrio:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));--nx-vidrio-luz:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.08),0 24px 46px -30px rgba(0,0,0,.8);--nx-vidrio-hover:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent),0 28px 50px -28px rgba(0,0,0,.85)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nx-vidrio:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));--nx-vidrio-luz:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.08),0 24px 46px -30px rgba(0,0,0,.8);--nx-vidrio-hover:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent),0 28px 50px -28px rgba(0,0,0,.85)}}
+
+:root main .view:not(#v-inicio) :is(.panel,.mode,.lbox,.fcard,.p3slot,.cmdc,.sdrc,.p3simc,.qcard,.task),
+:root #v-teoria :is(.t-modo,.t-modos>button,.t-tema,.t-hoja,.t-fecha),:root #v-teoria .t-plan li{background:var(--nx-vidrio);box-shadow:var(--nx-vidrio-luz)}
+:root main .view:not(#v-inicio) :is(.mode,.p3slot,.rqcard,.sdrc),:root #v-teoria :is(.t-modo,.t-modos>button,.t-tema,.t-plantb,.nx-ejc){transition:transform .45s var(--nx-ease),box-shadow .3s ease,background-color .3s ease}
+:root main .view:not(#v-inicio) :is(.mode,.p3slot):hover,:root #v-teoria :is(.t-modo,.t-modos>button,.t-tema):hover{box-shadow:var(--nx-vidrio-hover)}
+:root #v-teoria .t-tema:hover{background:var(--nx-vidrio)}
+/* inclinación ligera (la pone nx-d.js donde está el puntero) */
+:root .nx-incl{transform:perspective(900px) rotateX(var(--nx-rx,0deg)) rotateY(var(--nx-ry,0deg)) translateY(-3px)!important;transition:transform .16s ease-out,box-shadow .3s ease!important}
+
+/* berenjena: aurora en vez de bloque plano */
+#v-practicar>h3.sectitle:first-of-type+.modes>.mode:first-child,:root #v-repaso .rqcard.rqmain,:root main .view:not(#v-inicio) .sdcta,:root #v-teoria[data-v="tema"] .t-modos>.pri,:root #v-teoria .t-plan li.hoy,:root #v-ruta .unit.open>.ubanner{background:var(--nx-aurora);box-shadow:var(--nx-aurora-luz)}
+/* inicio de Teoría: los modos van sobre la berenjena, así que su cristal es oscuro (en la fase C salían blancos) */
+:root #v-teoria .nx-hero-abajo :is(.t-modo,.t-modos>button){background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.10);color:#fdf0f7}
+:root #v-teoria .nx-hero-abajo :is(.t-modo,.t-modos>button):hover{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,154,107,.55)}
+:root #v-teoria .nx-hero-abajo :is(.t-modo,.t-modos>button) :is(b,strong,span){color:#fdf0f7}
+:root #v-teoria .nx-hero-abajo :is(.t-modo,.t-modos>button) :is(small,em,p){color:#e6cddb}
+:root #v-teoria .nx-hero-abajo :is(.t-modo,.t-modos>button) svg{color:#ffb08a}
+
+/* ================= LUZ QUE SIGUE AL PUNTERO (capa flotante de nx-d.js) ================= */
+.nx-luz{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .28s ease}
+.nx-luz.on{opacity:1}
+.nx-luz>i{position:absolute;inset:0;border-radius:inherit;padding:1.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.nx-luz-c{background:radial-gradient(440px circle at var(--nx-x,50%) var(--nx-y,50%),rgba(233,84,32,.075),transparent 62%)}
+.nx-luz-c>i{background:radial-gradient(280px circle at var(--nx-x,50%) var(--nx-y,50%),rgba(233,84,32,.95),rgba(233,84,32,.28) 38%,transparent 72%)}
+.nx-luz-c.osc{background:radial-gradient(440px circle at var(--nx-x,50%) var(--nx-y,50%),rgba(255,154,107,.13),transparent 62%)}
+.nx-luz-c.osc>i{background:radial-gradient(280px circle at var(--nx-x,50%) var(--nx-y,50%),#ffc2a3,rgba(255,154,107,.35) 38%,transparent 72%)}
+.nx-luz-b{background:radial-gradient(110px circle at var(--nx-x,50%) var(--nx-y,50%),rgba(255,255,255,.28),transparent 70%)}
+.nx-luz-b>i{padding:1.5px;background:radial-gradient(120px circle at var(--nx-x,50%) var(--nx-y,50%),rgba(255,255,255,.95),rgba(255,180,140,.5) 45%,transparent 75%)}
+.nx-luz-b:not(.osc)>i{background:radial-gradient(120px circle at var(--nx-x,50%) var(--nx-y,50%),rgba(233,84,32,.9),rgba(233,84,32,.25) 45%,transparent 75%)}
+
+/* ================= BOTONES ================= */
+/* principal: botón que fluye (el degradado corre al pasar) — colores con contraste AA para el texto blanco */
+:root .btn.acc:not(:disabled){border:0;color:#fff;background-color:#c2410c;background-image:linear-gradient(100deg,#b5380a 0%,#b33a0b 26%,#a93208 50%,#ad370a 74%,#b5380a 100%);background-size:250% 100%;background-position:0% 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 26px -14px rgba(194,65,12,.8);transition:background-position .9s var(--nx-ease),transform .25s var(--nx-muelle),box-shadow .3s ease}
+:root .btn.acc:not(:disabled):hover{background-position:100% 0;background-color:#c2410c;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.18),0 16px 34px -14px rgba(233,84,32,.95);transform:translateY(-1px)}
+:root .btn.acc:not(:disabled):active{transform:scale(.97)}
+:root[data-theme="dark"] .btn.acc:not(:disabled){color:#2a0820;background-color:#ff8a5c;background-image:linear-gradient(100deg,#ff8a5c 0%,#ffa47c 26%,#f2733f 50%,#ffb08a 74%,#ff8a5c 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.acc:not(:disabled){color:#2a0820;background-color:#ff8a5c;background-image:linear-gradient(100deg,#ff8a5c 0%,#ffa47c 26%,#f2733f 50%,#ffb08a 74%,#ff8a5c 100%)}}
+:root .btn.acc:disabled{background:color-mix(in srgb,var(--fg) 12%,transparent);color:color-mix(in srgb,var(--fg) 68%,transparent);box-shadow:none;opacity:1}
+
+/* secundario: botón de cristal */
+:root .btn:not(.acc):not(.okb):not(.kob):not(.chip){border:0;color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.62));
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(94,39,80,.13),0 8px 18px -12px rgba(48,10,36,.42);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}
+:root .btn:not(.acc):not(.okb):not(.kob):not(.chip):hover:not(:disabled){box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 12px 24px -12px rgba(48,10,36,.5);transform:translateY(-1px)}
+:root[data-theme="dark"] .btn:not(.acc):not(.okb):not(.kob):not(.chip){background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.11),0 10px 22px -14px rgba(0,0,0,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.acc):not(.okb):not(.kob):not(.chip){background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.11),0 10px 22px -14px rgba(0,0,0,.8)}}
+/* sobre berenjena el cristal es oscuro siempre */
+:is(main .view:not(#v-inicio) .sdcta,.rqmain,.nx-hero-abajo,.pri,.nx-hoy,#v-practicar>h3.sectitle:first-of-type+.modes>.mode:first-child) .btn:not(.acc):not(.chip){background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05))!important;color:#fdf0f7!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.14)!important}
+:root .btn:disabled:not(.acc){color:color-mix(in srgb,var(--fg) 66%,transparent);opacity:1}
+
+/* botón de flecha: el relleno entra desde un lado y la flecha se desplaza */
+:root .btn:is(.nx-avanza,.dz-fl):not(.acc):not(.chip){background-image:linear-gradient(color-mix(in srgb,var(--accent) 17%,transparent),color-mix(in srgb,var(--accent) 17%,transparent)),linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.62));background-size:0% 100%,100% 100%;background-repeat:no-repeat;background-position:0 0,0 0;
+  transition:background-size .5s var(--nx-ease),transform .22s var(--nx-muelle),box-shadow .25s ease}
+:root .btn:is(.nx-avanza,.dz-fl):not(.acc):not(.chip):hover:not(:disabled){background-size:100% 100%,100% 100%}
+:root[data-theme="dark"] .btn:is(.nx-avanza,.dz-fl):not(.acc):not(.chip){background-image:linear-gradient(rgba(255,138,92,.22),rgba(255,138,92,.22)),linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:is(.nx-avanza,.dz-fl):not(.acc):not(.chip){background-image:linear-gradient(rgba(255,138,92,.22),rgba(255,138,92,.22)),linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}}
+:root :is(.btn,.linkbtn) :is(.dz-fa,.nx-fi){display:inline-grid;place-items:center;width:1.15em;height:1.15em;margin:0}
+:root :is(.btn,.linkbtn) :is(.dz-fa,.nx-fi) svg{width:100%;height:100%;transition:transform .4s var(--nx-ease)}
+:root .btn:hover:not(:disabled) .dz-fa svg,:root .btn:focus-visible .dz-fa svg{transform:translateX(4px);animation:none}
+/* volver: botón de flecha hacia atrás, con espacio tras la flecha */
+:root .linkbtn.nx-atras{gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;text-decoration:none;color:var(--fg);font-family:var(--f-display);font-weight:640;font-size:.95rem;
+  background:linear-gradient(color-mix(in srgb,var(--accent) 15%,transparent),color-mix(in srgb,var(--accent) 15%,transparent)) right/0% 100% no-repeat,linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6));
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(94,39,80,.13),0 8px 18px -12px rgba(48,10,36,.4);transition:background-size .5s var(--nx-ease),box-shadow .25s ease}
+:root .linkbtn.nx-atras:hover{background-size:100% 100%,100% 100%;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 10px 22px -12px rgba(48,10,36,.45)}
+:root .linkbtn.nx-atras:hover .nx-fi svg{transform:translateX(-4px)}
+:root .linkbtn.nx-atras::before{content:none!important}
+:root[data-theme="dark"] .linkbtn.nx-atras{background:linear-gradient(rgba(255,138,92,.2),rgba(255,138,92,.2)) right/0% 100% no-repeat,linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .linkbtn.nx-atras{background:linear-gradient(rgba(255,138,92,.2),rgba(255,138,92,.2)) right/0% 100% no-repeat,linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.1)}}
+:root[data-theme="dark"] .linkbtn.nx-atras:hover{background-size:100% 100%,100% 100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .linkbtn.nx-atras:hover{background-size:100% 100%,100% 100%}}
+:root #v-teoria>.linkbtn.nx-atras{margin:0 0 14px}
+
+/* ================= PÍLDORA QUE SE DESLIZA ================= */
+:root .nx-desl{position:relative;isolation:isolate}
+:root .nx-desl>button{position:relative;z-index:1}
+:root .nx-pil2{position:absolute;left:0;top:0;width:0;height:0;z-index:0;border-radius:999px;pointer-events:none;opacity:0;
+  transition:transform .5s var(--nx-ease),width .5s var(--nx-ease),height .5s var(--nx-ease),opacity .2s ease}
+/* en los segmentados: la píldora es la superficie elevada */
+:root .seg.nx-desl>.nx-pil2{background:var(--surface);box-shadow:0 2px 12px -3px rgba(48,10,36,.3),inset 0 1px 0 rgba(255,255,255,.9)}
+:root .seg.nx-desl>button:is([aria-pressed="true"],[aria-selected="true"],.on){background:transparent!important;box-shadow:none!important}
+/* en las filas de chips de una sola opción: el chip elegido lo marca la píldora, que corre de uno a otro */
+:root .nx-desl:not(.seg)>.nx-pil2{background:color-mix(in srgb,var(--accent) 15%,var(--surface));box-shadow:inset 0 0 0 2px var(--accent),0 6px 16px -10px rgba(233,84,32,.7)}
+:root main .view:not(#v-inicio) .nx-desl:not(.seg)>.chip,:root .sheet .nx-desl:not(.seg)>.chip,:root .nx-desl:not(.seg)>.chip{background:transparent}
+:root .nx-desl:not(.seg)>.chip:is([aria-pressed="true"],[aria-selected="true"]){background:transparent!important;box-shadow:none!important}
+:root .nx-desl>.sdlbl,:root .nx-desl>span{position:relative;z-index:1}
+
+/* ================= CHIPS QUE SE AÑADEN ================= */
+@keyframes nx-pop{0%{transform:scale(1)}38%{transform:scale(1.07)}100%{transform:scale(1)}}
+:root .chip.nx-pop{animation:nx-pop .44s var(--nx-muelle)}
+:root .nx-multi>.chip{transition:background-color .25s ease,box-shadow .25s ease,padding .3s var(--nx-ease)}
+
+/* ================= CAMPO DE PUNTOS EN LAS PORTADAS ================= */
+:root .nx-cab,:root .nx-hero-in{position:relative;isolation:isolate}
+:root .nx-campo{position:absolute;z-index:-1;pointer-events:none;inset:-40px calc(-1 * var(--nx-pr,24px)) -10px calc(-1 * var(--nx-izq,24px));width:calc(100% + var(--nx-pr,24px) + var(--nx-izq,24px));height:calc(100% + 50px)}
+:root .nx-hero-in>.nx-campo{inset:-30px -40px 0 -40px;width:calc(100% + 80px);height:calc(100% + 30px)}
+
+/* ================= CONSTANCIA EN LA RACHA ================= */
+:root .nx-semana{display:inline-flex;align-items:center;gap:3px;margin-left:8px}
+:root .nx-semana i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--fg) 18%,transparent);transition:background-color .3s ease}
+:root .nx-semana i.casi{background:color-mix(in srgb,var(--accent) 50%,transparent)}
+:root .nx-semana i.si{background:var(--accent)}
+:root .nx-semana i.hoy{box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px color-mix(in srgb,var(--accent) 70%,transparent)}
+@media (max-width:1100px){:root .nx-semana{display:none}}
+/* móvil: la cápsula de la racha se queda en llama + número y ya no se corta */
+@media (max-width:760px){
+  :root .topbar #streakStat{padding:0 10px;gap:4px;min-width:0}
+  :root .topbar #streakStat .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:400px){:root .topbar .mundo button{padding:0 .8rem}}
+
+/* ================= AJUSTES > ASPECTO: las parejas de letra como tarjetas seleccionables ================= */
+:root #v-ajustes .lookf-letra{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+:root #v-ajustes .lookf-letra>legend{grid-column:1/-1}
+:root #v-ajustes .lchip.lfuente{position:relative;display:block;min-height:0;padding:0;border-radius:20px;cursor:pointer}
+:root #v-ajustes .lchip.lfuente>span{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px 16px;border-radius:20px;background:var(--nx-vidrio);box-shadow:var(--nx-vidrio-luz);transition:box-shadow .25s ease,transform .45s var(--nx-ease)}
+:root #v-ajustes .lchip.lfuente:hover>span{box-shadow:var(--nx-vidrio-hover)}
+:root #v-ajustes .lchip.lfuente:has(input:checked)>span{box-shadow:inset 0 0 0 2px var(--accent),0 16px 30px -20px rgba(233,84,32,.8);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface))}
+:root #v-ajustes .lchip.lfuente:has(input:focus-visible)>span{outline:3px solid var(--accent);outline-offset:3px}
+:root #v-ajustes .lchip.lfuente .lf-aa{font-size:2.3rem;line-height:1;font-weight:760;letter-spacing:-.03em;color:var(--fg);font-variant-numeric:tabular-nums}
+:root #v-ajustes .lchip.lfuente .lf-n{font-weight:700;font-size:1rem;color:var(--fg)}
+:root #v-ajustes .lchip.lfuente small{font-size:.86rem;color:var(--muted);line-height:1.35}
+:root #v-ajustes .lchip.lfuente>span::after{content:"";position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--fg) 25%,transparent);transition:box-shadow .25s ease,background-color .25s ease}
+:root #v-ajustes .lchip.lfuente:has(input:checked)>span::after{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:none}
+
+/* ================= SIN MOVIMIENTO ================= */
+@media (prefers-reduced-motion:reduce){
+  :root .nx-pil2,:root .nx-luz,:root .btn,:root .linkbtn,:root .chip,:root .nx-incl,:root .nx-semana i,:root .lchip.lfuente>span,:root main .view :is(.mode,.p3slot,.rqcard,.sdrc),:root #v-teoria :is(.t-modo,.t-tema,.nx-ejc){transition:none!important;animation:none!important}
+  :root .nx-incl{transform:none!important}
+  :root .btn:hover,:root .btn:active{transform:none!important}
+}
+:root[data-motion="reduce"] :is(.nx-pil2,.nx-luz,.btn,.linkbtn,.chip,.nx-semana i,.lchip.lfuente>span),:root[data-motion="reduce"] main .view :is(.mode,.p3slot,.rqcard,.sdrc),:root[data-motion="reduce"] #v-teoria :is(.t-modo,.t-tema,.nx-ejc){transition:none!important;animation:none!important}
+:root[data-motion="reduce"] .nx-incl,:root[data-motion="reduce"] .btn:hover,:root[data-motion="reduce"] .btn:active{transform:none!important}
+
+/* ================= EJERCICIOS (Teoría), rehechos ================= */
+/* --- lista: controles --- */
+:root #v-teoria .nx-ej-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 18px;margin:4px 0 26px;padding:18px 20px;border-radius:26px;background:var(--nx-vidrio);box-shadow:var(--nx-vidrio-luz)}
+:root #v-teoria .nx-ej-lbl{margin:0;font-family:var(--f-display);font-weight:700;font-size:.9rem;color:var(--muted)}
+:root #v-teoria .nx-ej-fil{display:flex;flex-wrap:wrap;gap:8px}
+/* chips que se añaden: + que gira hasta ser ✓ */
+:root #v-teoria .nx-ch{display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 12px}
+:root .nx-ch-i{position:relative;display:inline-block;width:16px;height:16px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--fg) 9%,transparent);transition:background-color .25s ease,transform .4s var(--nx-muelle)}
+:root .nx-ch-i::before,:root .nx-ch-i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:2px;margin:-1px 0 0 -4px;border-radius:2px;background:currentColor;transition:transform .35s var(--nx-ease),width .35s var(--nx-ease),margin .35s var(--nx-ease)}
+:root .nx-ch-i::after{transform:rotate(90deg)}
+:root .nx-ch[aria-pressed="true"] .nx-ch-i{background:var(--accent);color:#fff;transform:rotate(-8deg)}
+:root .nx-ch[aria-pressed="true"] .nx-ch-i::before{width:4px;margin:0 0 0 -4.6px;transform:rotate(45deg)}
+:root .nx-ch[aria-pressed="true"] .nx-ch-i::after{width:8px;margin:-1.6px 0 0 -2.4px;transform:rotate(-50deg)}
+:root[data-theme="dark"] .nx-ch[aria-pressed="true"] .nx-ch-i{color:#2a0820}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nx-ch[aria-pressed="true"] .nx-ch-i{color:#2a0820}}
+/* dificultad: tarjetas seleccionables, con la píldora que corre por detrás */
+:root #v-teoria .nx-dif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px}
+:root #v-teoria .nx-difc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:72px;padding:12px 14px;border:0;border-radius:20px;text-align:left;cursor:pointer;color:var(--fg);background:var(--nx-vidrio);box-shadow:var(--nx-vidrio-luz);transition:background-color .25s ease,box-shadow .25s ease}
+:root #v-teoria .nx-difc:hover{box-shadow:var(--nx-vidrio-hover)}
+:root #v-teoria .nx-difc[aria-pressed="true"]{background:transparent;box-shadow:none}
+:root #v-teoria .nx-difc:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:root #v-teoria .nx-difc b{font-family:var(--f-display);font-weight:720;font-size:1.04rem}
+:root #v-teoria .nx-difc small{grid-column:2;font-size:.84rem;color:var(--muted);line-height:1.25}
+:root #v-teoria .nx-dif-d{grid-row:1/3;display:inline-flex;gap:3px;align-items:flex-end}
+:root #v-teoria .nx-dif-d i{width:6px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--fg) 16%,transparent)}
+:root #v-teoria .nx-dif-d i:nth-child(2){height:15px}:root #v-teoria .nx-dif-d i:nth-child(3){height:20px}
+:root #v-teoria .nx-difc[data-f="1"] .nx-dif-d i:nth-child(-n+1),:root #v-teoria .nx-difc[data-f="2"] .nx-dif-d i:nth-child(-n+2),:root #v-teoria .nx-difc[data-f="3"] .nx-dif-d i{background:var(--accent)}
+:root #v-teoria .nx-dif.nx-desl>.nx-pil2{border-radius:20px}
+/* --- lista: temas y tarjetas por tipo --- */
+:root #v-teoria .nx-ej-tema{margin:0 0 30px}
+:root #v-teoria .nx-ej-tema>h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-family:var(--f-display);font-weight:760;font-size:clamp(1.25rem,1.05rem + .7vw,1.65rem);letter-spacing:-.03em}
+:root #v-teoria .nx-ej-tn{display:inline-grid;place-items:center;min-width:42px;height:42px;padding:0 8px;border-radius:14px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--fg);font-size:1rem;font-weight:780;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent)}
+:root #v-teoria .nx-ej-rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:12px}
+:root #v-teoria[data-v="ejercicios"] .nx-ejc.t-gen{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:178px;margin:0!important;padding:16px 18px 14px;border:0;border-radius:24px;text-align:left;color:var(--fg);cursor:pointer;background:var(--nx-vidrio);box-shadow:var(--nx-vidrio-luz)}
+:root #v-teoria[data-v="ejercicios"] .nx-ejc.t-gen:hover{box-shadow:var(--nx-vidrio-hover)}
+:root #v-teoria[data-v="ejercicios"] .nx-ejc.t-gen:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:root #v-teoria .nx-ej-mini{width:64px;height:40px;margin-bottom:4px;overflow:visible}
+:root #v-teoria .nx-ej-mini :is(rect,circle){fill:color-mix(in srgb,var(--c) 30%,transparent);transition:transform .5s var(--nx-ease),fill .3s ease;transform-box:fill-box;transform-origin:center}
+:root #v-teoria .nx-ej-mini .a{fill:var(--c)}
+:root #v-teoria .nx-ej-mini .l{fill:none;stroke:color-mix(in srgb,var(--fg) 45%,transparent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root #v-teoria .nx-ej-mini path:not(.l){fill:none;stroke:color-mix(in srgb,var(--fg) 45%,transparent);stroke-width:2;stroke-linecap:round}
+:root #v-teoria .nx-ejc:hover .nx-ej-mini .a{transform:translateY(-3px) scale(1.08)}
+:root #v-teoria .nx-ejc:hover .nx-ej-mini :is(rect,circle):not(.a):nth-child(odd){transform:translateX(2px)}
+:root #v-teoria .nx-ej-cat{font-family:var(--f-display);font-size:.8rem;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+:root #v-teoria .nx-ej-nom{font-family:var(--f-display);font-weight:720;font-size:1.08rem;line-height:1.22;letter-spacing:-.015em;margin-bottom:auto}
+:root #v-teoria .nx-ej-pie{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;font-size:.88rem;color:var(--muted)}
+:root #v-teoria .nx-ej-pie em{font-style:normal}
+:root #v-teoria .nx-ej-ir{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--f-display);font-weight:700;color:var(--accent-ink)}
+:root #v-teoria .nx-ej-ir svg{width:16px;height:16px;transition:transform .4s var(--nx-ease)}
+:root #v-teoria .nx-ejc:hover .nx-ej-ir svg{transform:translateX(4px)}
+:root .nx-ring{display:inline-grid;place-items:center;flex:none}
+:root .nx-ring svg{width:28px;height:28px;display:block}
+:root .nx-ring.grande svg{width:76px;height:76px}
+:root .nx-ring .bgc{fill:none;stroke:color-mix(in srgb,var(--fg) 12%,transparent);stroke-width:4}
+:root .nx-ring .fgc{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round}
+:root .nx-veredicto.ko .nx-ring .fgc{stroke:var(--accent)}
+:root #v-teoria .nx-ej-res{margin-top:12px;border-radius:20px;background:var(--nx-vidrio);box-shadow:var(--nx-vidrio-luz);padding:4px 12px}
+:root #v-teoria .nx-ej-res>summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-family:var(--f-display);font-weight:680}
+:root #v-teoria .nx-ej-res-n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:10px;background:color-mix(in srgb,var(--c) 22%,transparent);font-weight:780}
+:root #v-teoria .nx-ej-res[open]{padding-bottom:12px}
+@keyframes nx-sube{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+:root #v-teoria .nx-ej-lista.nx-entra .nx-ejc{animation:nx-sube .5s var(--nx-ease) backwards;animation-delay:calc(min(var(--n,0),14) * 28ms)}
+
+/* --- resolución --- */
+:root #v-teoria .nx-ej-cab{position:relative;isolation:isolate;margin:6px 0 18px;padding:6px 0 4px}
+:root #v-teoria .nx-ej-ojo{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--f-display);font-weight:700;font-size:.95rem;color:var(--accent-ink)}
+:root #v-teoria .nx-ej-ojo::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--c)}
+:root #v-teoria .nx-ej-h{margin:0 0 16px;font-family:var(--f-display);font-weight:780;font-size:clamp(1.9rem,1.2rem + 2.6vw,3.4rem);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+:root #v-teoria .nx-ej-herr{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+:root #v-teoria .nx-ej-hoja{padding:clamp(18px,2.6vw,34px)!important;border-radius:30px!important}
+:root #v-teoria .nx-ej-w{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;font-size:1.06rem;line-height:1.6}
+@media (min-width:1000px){
+  :root #v-teoria .nx-ej-w{grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:34px;align-items:start}
+  :root #v-teoria .nx-ej-w>.learn{position:sticky;top:calc(var(--nx-bar,64px) + 18px)}
+}
+:root #v-teoria .nx-ej-w>.learn{min-width:0}
+:root #v-teoria .nx-ej-w>.learn .tbl{margin:12px 0}
+:root mark.nx-dato{padding:0 .22em;border-radius:6px;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--fg);font-weight:680;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root #v-teoria .nx-ej-w>.blanks{display:flex;flex-direction:column;gap:10px;min-width:0;margin:0}
+:root #v-teoria .nx-pasos-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:0 4px 10px;background:linear-gradient(var(--accent),var(--accent)) left bottom/calc(var(--f,0) * 100%) 3px no-repeat,linear-gradient(color-mix(in srgb,var(--fg) 10%,transparent),color-mix(in srgb,var(--fg) 10%,transparent)) left bottom/100% 3px no-repeat;transition:background-size .5s var(--nx-ease)}
+:root #v-teoria .nx-pasos-t{font-family:var(--f-display);font-weight:650;font-size:.92rem;color:var(--muted)}
+:root #v-teoria .nx-pasos-t b{color:var(--fg)}
+:root #v-teoria .nx-dots{display:flex;flex-wrap:wrap;gap:2px}
+:root #v-teoria .nx-dot{position:relative;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+:root #v-teoria .nx-dot::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:color-mix(in srgb,var(--fg) 18%,transparent);transition:transform .35s var(--nx-muelle),background-color .25s ease,box-shadow .25s ease}
+:root #v-teoria .nx-dot.si::before{background:var(--accent)}
+:root #v-teoria .nx-dot.ahora::before{transform:scale(1.35);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+:root #v-teoria .nx-dot.ok::before{background:var(--ok)}:root #v-teoria .nx-dot.ko::before{background:var(--bad)}
+:root #v-teoria .nx-dot:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+:root #v-teoria .blank.nx-paso{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:6px;align-items:center;margin:0;padding:12px 14px 14px;border-radius:20px;background:var(--nx-vidrio);box-shadow:var(--nx-vidrio-luz);transition:box-shadow .25s ease}
+:root #v-teoria .blank.nx-paso.ahora{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 70%,transparent),0 14px 30px -20px rgba(233,84,32,.7)}
+:root #v-teoria .nx-paso-n{grid-row:1/3;align-self:start;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--fg) 8%,transparent);font-family:var(--f-display);font-weight:760;font-size:.9rem;font-variant-numeric:tabular-nums;transition:background-color .3s ease,color .3s ease}
+:root #v-teoria .nx-paso.lleno .nx-paso-n{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-ink)}
+:root #v-teoria .nx-paso>label{grid-column:2;line-height:1.35}
+:root #v-teoria .nx-paso>input{grid-column:2;width:100%;min-height:54px!important;font-size:1.15rem;font-family:var(--f-display);font-weight:650;font-variant-numeric:tabular-nums}
+:root #v-teoria .nx-paso>.sol{grid-column:2;margin:2px 0 0;padding:8px 12px;border-radius:12px;font-family:var(--f-display);font-weight:680;font-size:.98rem}
+:root #v-teoria .nx-paso.ok{box-shadow:inset 0 0 0 2px var(--ok),0 12px 26px -20px rgba(35,130,74,.8)}
+:root #v-teoria .nx-paso.ko{box-shadow:inset 0 0 0 2px var(--bad),0 12px 26px -20px rgba(194,42,55,.8)}
+:root #v-teoria .nx-paso.ok .nx-paso-n{background:var(--ok);color:#fff}:root #v-teoria .nx-paso.ko .nx-paso-n{background:var(--bad);color:#fff}
+:root #v-teoria .nx-paso.ok>.sol{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok-ink,var(--ok))}
+:root #v-teoria .nx-paso.ko>.sol{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--fg)}
+:root #v-teoria .nx-paso.ko>input{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 70%,transparent)}
+@keyframes nx-marca{0%{transform:scale(1)}35%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes nx-sol{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+:root #v-teoria .nx-paso:is(.ok,.ko){animation:nx-marca .45s var(--nx-muelle) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+:root #v-teoria .nx-paso:is(.ok,.ko)>.sol{animation:nx-sol .4s var(--nx-ease) backwards;animation-delay:calc(var(--i,0) * 70ms + 120ms)}
+:root #v-teoria .nx-ej-acc{margin-top:18px;gap:10px;align-items:center}
+/* procesando (≤ 0,5 s) antes de corregir */
+@keyframes nx-gira{to{transform:rotate(360deg)}}
+:root #v-teoria .btn.acc.nx-comprobar.nx-procesa{pointer-events:none;color:transparent!important;position:relative}
+:root #v-teoria .btn.acc.nx-comprobar.nx-procesa .dz-fa{visibility:hidden}
+:root #v-teoria .btn.big.acc.nx-comprobar.nx-procesa::after{content:"Procesando…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;opacity:1;padding:0;background:none;-webkit-mask:none;mask:none}
+:root #v-teoria .btn.big.acc.nx-comprobar.nx-procesa::before{content:"";position:absolute;left:18px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2.5px solid rgba(255,255,255,.9);border-right-color:transparent;animation:nx-gira .7s linear infinite}
+:root[data-theme="dark"] #v-teoria .btn.big.acc.nx-comprobar.nx-procesa::after{color:#2a0820}
+:root[data-theme="dark"] #v-teoria .btn.big.acc.nx-comprobar.nx-procesa::before{border-color:#2a0820;border-right-color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #v-teoria .btn.big.acc.nx-comprobar.nx-procesa::after{color:#2a0820}:root:not([data-theme="light"]) #v-teoria .btn.big.acc.nx-comprobar.nx-procesa::before{border-color:#2a0820;border-right-color:transparent}}
+/* veredicto */
+@keyframes nx-entra-v{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+:root #v-teoria .nx-veredicto{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px;padding:16px 20px;border-radius:24px;animation:nx-entra-v .5s var(--nx-ease) backwards}
+:root #v-teoria .nx-veredicto.ok{background:color-mix(in srgb,var(--ok) 11%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ok) 45%,transparent)}
+:root #v-teoria .nx-veredicto.ko{background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 40%,transparent)}
+:root #v-teoria .nx-ver-t{display:flex;align-items:baseline;gap:6px;font-family:var(--f-display)}
+:root #v-teoria .nx-res-n{font-weight:800;font-size:2.6rem;line-height:1;letter-spacing:-.05em}
+:root #v-teoria .nx-ver-de{font-weight:650;color:var(--muted)}
+:root #v-teoria .nx-veredicto .t-auto{flex:1 1 260px;margin:0}
+:root #v-teoria .nx-ej-hoja .t-pasos{margin-top:18px;padding:18px 20px;border-radius:24px;background:color-mix(in srgb,var(--fg) 4%,transparent)}
+/* antes y después */
+:root #v-teoria .nx-cmp{margin-top:20px}
+:root #v-teoria .nx-cmp h4{margin:0 0 4px;font-family:var(--f-display);font-weight:720}
+:root #v-teoria .nx-cmp-caja{--v:50%;position:relative;margin-top:12px;border-radius:18px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;box-shadow:inset 0 0 0 1px var(--nx-borde)}
+:root #v-teoria :is(.nx-cmp-a,.nx-cmp-b){padding:14px 16px;background:var(--surface)}
+:root #v-teoria .nx-cmp-b{position:absolute;inset:0;clip-path:inset(0 0 0 var(--v));background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+:root #v-teoria .nx-cmp-et{display:block;margin-bottom:8px;font-family:var(--f-display);font-weight:700;font-size:.88rem}
+:root #v-teoria .nx-cmp-b .nx-cmp-et{text-align:right}
+:root #v-teoria .nx-cmp-f{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:8px;margin:5px 0}
+:root #v-teoria .nx-cmp-f b{font-family:var(--f-display);font-size:.88rem}
+:root #v-teoria .nx-cmp-p{position:relative;height:20px;border-radius:7px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
+:root #v-teoria .nx-cmp-p i{position:absolute;top:0;bottom:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+:root #v-teoria .nx-cmp-p i.p0{background:#ff8a5c}.nx-cmp-p i.p1{background:#e0619d}.nx-cmp-p i.p2{background:#f2a93b}.nx-cmp-p i.p3{background:#9b7fe0}.nx-cmp-p i.p4{background:#2fb3a0}.nx-cmp-p i.p5{background:#5b8def}
+:root #v-teoria .nx-cmp-h{position:absolute;top:0;bottom:0;left:var(--v);width:0;pointer-events:none}
+:root #v-teoria .nx-cmp-h::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--accent)}
+:root #v-teoria .nx-cmp-h i{position:absolute;top:50%;left:-15px;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--accent);box-shadow:0 4px 12px rgba(233,84,32,.5),inset 0 0 0 3px rgba(255,255,255,.85)}
+:root #v-teoria .nx-cmp-r{width:100%;margin:10px 0 0;accent-color:var(--accent)}
+/* el método: cajón de cristal que se desliza */
+:root .nx-cajon{position:fixed;inset:0;z-index:1400}
+:root .nx-cajon[hidden]{display:none}
+:root .nx-cajon-velo{position:absolute;inset:0;background:rgba(30,7,23,.34);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s ease}
+:root .nx-cajon-p{position:absolute;top:12px;right:12px;bottom:12px;width:min(460px,calc(100vw - 24px));overflow:auto;padding:22px 22px 26px;border-radius:28px;color:var(--fg);
+  background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px var(--nx-borde),0 30px 70px -30px rgba(30,7,23,.7);
+  transform:translateX(calc(100% + 24px));transition:transform .45s var(--nx-ease)}
+:root .nx-cajon.abierto .nx-cajon-velo{opacity:1}
+:root .nx-cajon.abierto .nx-cajon-p{transform:none}
+:root .nx-cajon-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+:root .nx-cajon-cab h3{margin:0;font-family:var(--f-display);font-weight:780;font-size:1.6rem;letter-spacing:-.035em}
+:root .nx-cajon-x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);cursor:pointer}
+:root .nx-cajon-x svg{width:20px;height:20px}
+:root .nx-cajon-x:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:root .nx-metodo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+:root .nx-metodo li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--fg) 4%,transparent);line-height:1.5}
+:root .nx-mn{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-ink);font-family:var(--f-display);font-weight:780}
+@media (max-width:760px){
+  :root .nx-cajon-p{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:82vh;transform:translateY(calc(100% + 16px))}
+  :root #v-teoria .nx-ej-ctl{grid-template-columns:minmax(0,1fr);padding:14px}
+  :root #v-teoria .nx-dif{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  :root #v-teoria .nx-difc{grid-template-columns:1fr;min-height:64px;padding:10px;row-gap:2px}
+  :root #v-teoria .nx-difc small{display:none}
+  :root #v-teoria .nx-dif-d{grid-row:auto}
+  :root #v-teoria .nx-ej-rej{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  :root #v-teoria[data-v="ejercicios"] .nx-ejc.t-gen{min-height:160px;padding:14px}
+  :root #v-teoria .nx-ej-ir{display:none}
+  :root #v-teoria .nx-ej-herr .seg{width:100%}
+  :root #v-teoria .nx-ej-herr .seg>button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){:root #v-teoria :is(.nx-ej-lista .nx-ejc,.nx-paso,.nx-paso>.sol,.nx-veredicto,.nx-dot::before,.nx-ej-mini *),:root .nx-cajon-p,:root .nx-cajon-velo,:root .nx-ch-i,:root .nx-ch-i::before,:root .nx-ch-i::after{animation:none!important;transition:none!important}}
+:root[data-motion="reduce"] #v-teoria :is(.nx-ej-lista .nx-ejc,.nx-paso,.nx-paso>.sol,.nx-veredicto,.nx-dot::before,.nx-ej-mini *),:root[data-motion="reduce"] :is(.nx-cajon-p,.nx-cajon-velo,.nx-ch-i,.nx-ch-i::before,.nx-ch-i::after){animation:none!important;transition:none!important}
+:root #v-teoria[data-v="ejercicios"] .t-gen>b.nx-ej-nom{display:block;width:auto;height:auto;padding:0;border-radius:0;background:none;color:var(--fg);font-size:1.08rem}
+:root .nx-hero-in>.nx-campo{inset:-30px 0 0 0;width:100%;height:calc(100% + 30px)}
+:root #v-teoria .nx-veredicto .t-auto{font-size:1rem;font-family:var(--f-body)}
+:root #v-teoria .nx-veredicto .t-auto b{font-size:inherit;font-weight:700;letter-spacing:0;font-family:inherit}
+:root #v-ajustes .lookf-letra{flex:1 1 100%;width:100%;min-width:0}
+:root #v-ajustes .lchip.lfuente .lf-aa{line-height:1.2;padding:2px 0;overflow:visible}
+:root[data-font="syne"] #v-ajustes .lchip.lfuente .lf-aa,:root #v-ajustes .lchip.lfuente .lf-aa[style*="Syne"]{letter-spacing:0}
+:root #v-ajustes .lchip.lfuente .lf-n{display:block;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:left}
+:root #v-ajustes .lchip.lfuente>span{align-items:flex-start;text-align:left}
+:root #v-teoria .nx-ej-ojo{align-items:flex-start}
+:root #v-teoria .nx-ej-ojo::before{flex:none;margin-top:.6em}
+
+/* tarjetas seleccionables en la configuración del test (cuántas, cuáles, corrección) */
+:root #v-teoria .row.nx-rc,:root #v-teoria .row.nx-rn{display:grid!important;flex-wrap:wrap;overflow:visible!important;gap:10px;margin:6px 0 4px}
+:root #v-teoria .row.nx-rc{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+:root #v-teoria .row.nx-rn{grid-template-columns:repeat(auto-fit,minmax(64px,1fr));max-width:560px}
+:root #v-teoria .row:is(.nx-rc,.nx-rn)>.chip{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:58px;margin:0;padding:12px 16px;border:0;border-radius:18px;background:var(--nx-vidrio);box-shadow:var(--nx-vidrio-luz);color:var(--fg);font-family:var(--f-display);font-weight:680;text-align:left;line-height:1.25;transition:box-shadow .25s ease,background-color .25s ease,transform .3s var(--nx-ease)}
+:root #v-teoria .row.nx-rn>.chip{justify-content:center;font-size:1.25rem;font-weight:760;font-variant-numeric:tabular-nums;padding:10px}
+:root #v-teoria .row.nx-rc>.chip::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--fg) 28%,transparent);transition:box-shadow .3s var(--nx-muelle),background-color .2s ease}
+:root #v-teoria .row:is(.nx-rc,.nx-rn)>.chip:hover{box-shadow:var(--nx-vidrio-hover);transform:translateY(-2px)}
+:root #v-teoria .row:is(.nx-rc,.nx-rn)>.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 10%,var(--surface));box-shadow:inset 0 0 0 2px var(--accent),0 14px 28px -20px rgba(233,84,32,.8)}
+:root #v-teoria .row.nx-rc>.chip[aria-pressed="true"]::before{box-shadow:inset 0 0 0 5.5px var(--accent);background:#fff}
+:root #v-teoria .row:is(.nx-rc,.nx-rn).nx-desl>.nx-pil2{display:none}
+/* «Dudosa»: selector de estado con bandera */
+:root .btn.nx-estado{gap:8px}
+:root .nx-est-i{position:relative;display:inline-block;width:14px;height:16px;flex:none}
+:root .nx-est-i::before{content:"";position:absolute;left:1px;top:0;bottom:0;width:2px;border-radius:2px;background:currentColor}
+:root .nx-est-i::after{content:"";position:absolute;left:3px;top:1px;width:10px;height:8px;border-radius:0 3px 3px 0;box-shadow:inset 0 0 0 1.6px currentColor;transform-origin:left center;transition:transform .4s var(--nx-muelle),background-color .2s ease,box-shadow .2s ease}
+:root .btn.nx-estado[aria-pressed="true"]{background:color-mix(in srgb,#f2a93b 22%,var(--surface))!important;color:var(--fg)!important;box-shadow:inset 0 0 0 2px #d98a12!important}
+:root .btn.nx-estado[aria-pressed="true"] .nx-est-i::after{background:#d98a12;box-shadow:none;animation:nx-ondea .6s var(--nx-muelle)}
+@keyframes nx-ondea{0%{transform:scaleX(.2) skewY(0)}60%{transform:scaleX(1.1) skewY(-8deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){:root #v-teoria .row:is(.nx-rc,.nx-rn)>.chip,:root .nx-est-i::after{transition:none!important;animation:none!important;transform:none!important}}
+:root[data-motion="reduce"] #v-teoria .row:is(.nx-rc,.nx-rn)>.chip,:root[data-motion="reduce"] .nx-est-i::after{transition:none!important;animation:none!important;transform:none!important}
+@media (max-width:760px){:root #v-teoria .row.nx-rn{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root #v-teoria .row:is(.nx-rc,.nx-rn)>.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 10%,var(--surface))!important;box-shadow:inset 0 0 0 2px var(--accent),0 14px 28px -20px rgba(233,84,32,.8)!important;color:var(--fg)!important}
+/* la berenjena gana al cristal de .panel (antes la «Ráfaga de opciones» salía blanca con letra clara) */
+:root main .view:not(#v-inicio):is(#v-repaso) .rqcard.rqmain,:root main .view:not(#v-inicio) .sdcta.panel,:root main .view:not(#v-inicio) .panel.sdcta{background:var(--nx-aurora);box-shadow:var(--nx-aurora-luz);color:#fdf0f7}
+
+/* ===== contraste (resultado de tools/contraste.mjs) ===== */
+:root:not([data-theme="dark"]){--accent-ink:#a5320a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-ink:#ff9b70}}
+:root[data-theme="dark"]{--accent-ink:#ff9b70}
+/* letra de la opción correcta o fallada: oscura sobre el verde/rojo claros */
+:root[data-theme="dark"] .opt:is(.right,.ok) .k{color:#0b3a1e!important}
+:root[data-theme="dark"] .opt:is(.wrong,.ko,.bad) .k{color:#3d0710!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .opt:is(.right,.ok) .k{color:#0b3a1e!important}:root:not([data-theme="light"]) .opt:is(.wrong,.ko,.bad) .k{color:#3d0710!important}}
+/* cifras de los filtros de Resueltas */
+:root .filters .chip small{opacity:1!important;color:inherit}
+/* fichas de la chuleta, etiquetas de paso */
+:root .chtag,:root .steptag{color:var(--accent-ink)}
+/* ruta: número del nodo abierto y del jefe */
+:root .nbtn:is(.open,.boss){color:#2a0820!important}
+/* tarjetas: Lo sabía / Repasar siempre legibles (deshabilitados sin desvanecer la letra) */
+:root #v-tarjetas :is(.okb,.kob){color:#2a0820!important}
+:root #v-tarjetas :is(.okb,.kob):disabled{opacity:1!important;filter:none;cursor:not-allowed}
+/* placeholders */
+:root .chq::placeholder{color:var(--muted);opacity:1}
+:root .palette .inp::placeholder,:root .inp::placeholder{opacity:1}
+:root .palette .inp::placeholder{color:var(--muted)}
+/* número del paso corregido en oscuro */
+:root[data-theme="dark"] #v-teoria .nx-paso:is(.ok,.ko) .nx-paso-n{color:#1a0612}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #v-teoria .nx-paso:is(.ok,.ko) .nx-paso-n{color:#1a0612}}
+/* barra superior: «días» y «XP» */
+:root:not([data-theme="dark"]) .topbar .stat .lbl{color:#4a2b40}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .topbar .stat .lbl{color:#e6cddb}}
+/* verdadero o falso de Teoría: berenjena (le ganaba el cristal de .panel) */
+:root main .view:not(#v-inicio) .panel.t-vfp{background:var(--nx-aurora);box-shadow:var(--nx-aurora-luz);color:#fdf0f7}
+:root:not([data-theme="dark"]) #v-teoria .t-vfp .btn.acc{color:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #v-teoria .t-vfp .btn.acc{color:#2a0820!important}}
+:root #v-teoria .t-vfp .t-tema{color:#fdf0f7;background:rgba(255,255,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important}
+:root #v-teoria .t-vfp .t-tema b{color:#ffb08a}
+/* plan: «Hoy» sobre la berenjena */
+:root #v-teoria .t-plan li.hoy .t-dia{color:#ffb08a}
+/* tema: «0 % dominado» sobre la barra naranja */
+:root #v-teoria .t-dom b{color:#2a0820;text-shadow:none}
+/* insignias */
+:root .badges .badge{color:var(--fg)}
+:root .nx-cta2 small{color:#ffe6d9!important}
+:root #v-teoria .t-dom b{display:inline-block;padding:2px 10px;border-radius:999px;background:#fff3ec;color:#2a0820!important}
+:root:not([data-theme="dark"]) #v-tarjetas .okb{color:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #v-tarjetas .okb{color:#2a0820!important}}
+:root[data-theme="dark"] #v-tarjetas .okb{color:#2a0820!important}
+/* en oscuro el botón principal es claro: letra berenjena */
+:root[data-theme="dark"] .nx-cta.acc,:root[data-theme="dark"] .nx-cta.acc *{color:#2a0820!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nx-cta.acc,:root:not([data-theme="light"]) .nx-cta.acc *{color:#2a0820!important}}
+:root .tw-ctl{flex-wrap:wrap;row-gap:8px;min-width:0}
+:root .tw-ctl input[type=range]{min-width:60px;flex:1 1 60px}
+@media (max-width:760px){:root #v-teoria .nx-ej-hoja .t-pasos{padding:14px 12px}:root #v-teoria .nx-ej-hoja{padding:16px 14px!important}}
+:root #v-teoria .nx-cmp-r:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+
+/* ===== Fase E · Ajustes > Aspecto: un solo control segmentado con píldora (antes salía botón dentro de caja) ===== */
+:root #v-ajustes .lookf.lookf-seg{display:block!important;margin:0 0 18px}
+:root #v-ajustes .nx-segr{position:relative;isolation:isolate;display:inline-flex;flex-wrap:wrap;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--fg) 7%,transparent);box-shadow:inset 0 1px 2px rgba(48,10,36,.08);max-width:100%}
+:root #v-ajustes .nx-segr>.lchip{position:relative;z-index:1;display:inline-flex;min-height:0;margin:0;padding:0;border:0!important;border-radius:999px;background:none!important;box-shadow:none!important;cursor:pointer}
+:root #v-ajustes .nx-segr>.lchip>span{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:none!important;box-shadow:none!important;color:var(--muted);font-family:var(--f-display);font-weight:650;font-size:.95rem;transition:color .25s ease}
+:root #v-ajustes .nx-segr>.lchip:hover>span{color:var(--fg)}
+:root #v-ajustes .nx-segr>.lchip>input:checked+span{color:var(--fg);font-weight:720}
+:root #v-ajustes .nx-segr>.lchip>input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+:root #v-ajustes .nx-segr>.nx-pil2{border-radius:999px;background:var(--surface);box-shadow:0 2px 12px -3px rgba(48,10,36,.3),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
+:root[data-theme="dark"] #v-ajustes .nx-segr>.nx-pil2{background:color-mix(in srgb,#fff 12%,var(--surface));box-shadow:0 2px 12px -3px rgba(0,0,0,.6),inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #v-ajustes .nx-segr>.nx-pil2{background:color-mix(in srgb,#fff 12%,var(--surface));box-shadow:0 2px 12px -3px rgba(0,0,0,.6),inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,transparent)}}
+/* sin JS (o antes de que llegue) se ve la opción marcada igualmente */
+:root #v-ajustes .nx-segr:not(.nx-desl)>.lchip>input:checked+span{background:var(--surface)!important;box-shadow:inset 0 0 0 1.5px var(--accent)!important}
+@media (max-width:520px){:root #v-ajustes .nx-segr>.lchip>span{padding:0 13px;font-size:.9rem}}
+
+/* ===== selector de estado (dominio de una lección) ===== */
+:root .nx-est.nx-est-ok{--c0:#8a7a86;--c1:#8f6fd8;--c2:#d98a12;--c3:#1f9a87;--c4:#23824a;position:relative;display:inline-flex;vertical-align:middle;padding:0;margin:0;background:none!important;border-radius:0;font:inherit;color:inherit}
+:root .nx-est.nx-est-ok[data-k="0"]{--ce:var(--c0)}:root .nx-est.nx-est-ok[data-k="1"]{--ce:var(--c1)}:root .nx-est.nx-est-ok[data-k="2"]{--ce:var(--c2)}:root .nx-est.nx-est-ok[data-k="3"]{--ce:var(--c3)}:root .nx-est.nx-est-ok[data-k="4"]{--ce:var(--c4)}
+:root .nx-est-b{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px 0 7px;border:0;border-radius:999px;cursor:pointer;font-family:var(--f-display);font-weight:680;font-size:.84rem;line-height:1;color:var(--fg);
+  background:color-mix(in srgb,var(--ce) 14%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ce) 45%,transparent);transition:box-shadow .25s ease,background-color .25s ease,transform .3s var(--nx-muelle)}
+:root .nx-est-b:hover{box-shadow:inset 0 0 0 1.5px var(--ce),0 6px 16px -10px var(--ce)}
+:root .nx-est-b:active{transform:scale(.96)}
+:root .nx-est-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:root .nx-est-ico{width:18px;height:18px;flex:none;color:var(--ce)}
+:root .nx-est-v{width:14px;height:14px;opacity:.7;transition:transform .35s var(--nx-ease)}
+:root .nx-est.abierto .nx-est-v{transform:rotate(180deg)}
+:root .nx-est-p{--c0:#8a7a86;--c1:#8f6fd8;--c2:#d98a12;--c3:#1f9a87;--c4:#23824a;position:fixed;z-index:1500;top:0;left:0;width:min(300px,calc(100vw - 24px));padding:14px 12px 12px;border-radius:22px;color:var(--fg);text-align:left;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px var(--nx-borde),0 24px 50px -24px rgba(30,7,23,.6);
+  visibility:hidden;opacity:0;transform:translateY(-6px) scale(.97);transform-origin:12% 0;clip-path:inset(0 0 100% 0 round 22px);transition:opacity .2s ease,transform .38s var(--nx-ease),clip-path .38s var(--nx-ease),visibility 0s linear .38s}
+:root .nx-est-p.abierto{visibility:visible;opacity:1;transform:none;clip-path:inset(0 0 0 0 round 22px);transition:opacity .2s ease,transform .38s var(--nx-ease),clip-path .38s var(--nx-ease),visibility 0s}
+:root .nx-est-p.arriba{transform-origin:12% 100%;clip-path:inset(100% 0 0 0 round 22px)}
+:root .nx-est-p.arriba.abierto{clip-path:inset(0 0 0 0 round 22px)}
+:root .nx-est-tit{margin:0 4px 8px;font-family:var(--f-display);font-weight:720;font-size:.9rem;color:var(--muted)}
+:root .nx-est-p ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+:root .nx-est-p li{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border-radius:14px;opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .35s var(--nx-ease);transition-delay:calc(var(--j) * 35ms)}
+:root .nx-est-p.abierto li{opacity:1;transform:none}
+:root .nx-est-p li .nx-est-ico{width:20px;height:20px;margin-top:1px}
+:root .nx-est-p li[data-k="0"]{--ce:var(--c0)}:root .nx-est-p li[data-k="1"]{--ce:var(--c1)}:root .nx-est-p li[data-k="2"]{--ce:var(--c2)}:root .nx-est-p li[data-k="3"]{--ce:var(--c3)}:root .nx-est-p li[data-k="4"]{--ce:var(--c4)}
+:root .nx-est-p li b{display:block;font-family:var(--f-display);font-weight:700;font-size:.92rem}
+:root .nx-est-p li b em{font-style:normal;font-weight:650;color:var(--accent-ink)}
+:root .nx-est-p li small{display:block;font-size:.8rem;line-height:1.35;color:var(--muted)}
+:root .nx-est-p li.ahora{background:color-mix(in srgb,var(--ce) 13%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ce) 55%,transparent)}
+:root .nx-est-p li.ahora::after{content:"";position:absolute;left:20px;top:100%;width:2px;height:4px}
+:root .nx-est-rep{width:100%;margin-top:10px;justify-content:center}
+:root[data-theme="dark"] :is(.nx-est.nx-est-ok,.nx-est-p){--c0:#b9a9b4;--c1:#b9a2ff;--c2:#ffbe55;--c3:#4fd6c0;--c4:#5fcb86}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.nx-est.nx-est-ok,.nx-est-p){--c0:#b9a9b4;--c1:#b9a2ff;--c2:#ffbe55;--c3:#4fd6c0;--c4:#5fcb86}}
+:root[data-theme="dark"] .nx-est-p{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.1),0 24px 50px -24px rgba(0,0,0,.85)}
+/* filas de lecciones de Teoría: la fila y su estado, uno al lado del otro */
+:root #v-teoria .nx-lecf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+:root #v-teoria .nx-lecf>.t-tema{margin:0}
+@media (max-width:620px){:root #v-teoria .nx-lecf{grid-template-columns:minmax(0,1fr)}:root #v-teoria .nx-lecf>.nx-est{justify-self:start;margin:-4px 0 6px 6px}}
+@media (prefers-reduced-motion:reduce){:root .nx-est-p,:root .nx-est-p li,:root .nx-est-v,:root .nx-est-b{transition:none!important}}
+:root[data-motion="reduce"] :is(.nx-est-p,.nx-est-p li,.nx-est-v,.nx-est-b){transition:none!important}
+
+/* ===== cinta curva de la portada de Teoría ===== */
+:root .nx-cinta.nx-curva{height:104px;bottom:-16px}
+:root .nx-cinta-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+:root .nx-cinta-svg text{font-family:var(--f-display);font-size:13px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;fill:rgba(253,240,247,.62)}
+@media (max-width:620px){:root .nx-cinta.nx-curva{height:80px;bottom:-12px}:root .nx-cinta-svg text{font-size:11px}}
+
+/* ===== anillo de temas: arco resaltado, foco con teclado y 0 % visible ===== */
+:root .nx-arco{transform-origin:200px 200px;transition:opacity .25s ease,transform .45s var(--nx-muelle);outline:none}
+:root .nx-arco.on{transform:scale(1.035)}
+:root .nx-arco .pista{stroke:color-mix(in srgb,var(--c) 30%,transparent)}
+:root .nx-arco:focus-visible .toque{stroke:color-mix(in srgb,var(--accent) 30%,transparent);stroke-width:46}
+:root .nx-arco:focus-visible .pista{stroke:color-mix(in srgb,var(--c) 55%,transparent)}
+:root .nx-arco.on .semilla{r:9}
+:root .nx-arco.on text{font-size:21px}
+:root .nx-arco[style$="--p:0"] .semilla{fill:color-mix(in srgb,var(--c) 70%,var(--surface));stroke:var(--c);stroke-width:2}
+:root .nx-an-q{transition:opacity .2s ease}
+@media (prefers-reduced-motion:reduce){:root .nx-arco{transition:none!important;transform:none!important}}
+:root[data-motion="reduce"] .nx-arco{transition:none!important;transform:none!important}
+
+/* el panel cerrado no ocupa sitio: así no desborda la página por la derecha */
+:root .nx-est-p.dorm{display:none}
+
+/* lista de lecciones del tema en el móvil: número a la izquierda, título a lo ancho, barra debajo y minutos a la derecha */
+@media (max-width:620px){
+  :root #v-teoria .nx-lecf>.t-tema:has(.t-bar){grid-template-columns:40px minmax(0,1fr) auto;row-gap:6px}
+  :root #v-teoria .nx-lecf>.t-tema:has(.t-bar)>b{grid-row:1/3;grid-column:1}
+  :root #v-teoria .nx-lecf>.t-tema:has(.t-bar)>span:not(.t-bar){grid-column:2;grid-row:1}
+  :root #v-teoria .nx-lecf>.t-tema:has(.t-bar)>.t-bar{grid-column:2;grid-row:2;width:100%}
+  :root #v-teoria .nx-lecf>.t-tema:has(.t-bar)>em{grid-column:3;grid-row:1/3}
+}
+/* portada de Teoría en el móvil: los modos van en dos columnas iguales (antes la rejilla automática dejaba una de 81 px) */
+@media (max-width:620px){:root #v-teoria .nx-hero-abajo .t-modos{grid-template-columns:repeat(2,minmax(0,1fr))}}

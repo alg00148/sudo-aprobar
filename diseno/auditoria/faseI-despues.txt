@@ -1,0 +1,39 @@
+Auditoría fase I (después): osc y movosc completas; esc con te-, pr-, pu- y ej-; m320, calma y grande con te-, pr- y pu-
+casos: esc, m320, grande, osc, movosc, calma
+
+POR CASO (pantallas · fallos · avisos · errores)
+  esc        596       0      12    1   
+  m320        86       0      33    1   
+  grande      86       0      22    1   
+  osc        777       0      12    1   
+  movosc     797       0     769    1   
+  calma       86       0      22    1   
+  total     2428       0     870    6
+
+FALLOS POR TIPO
+  errores    6
+
+FALLOS AGRUPADOS (veces · tipo · elemento · ejemplo · medida · casos · pantallas distintas)
+
+ERRORES
+  esc HTTP 404: /_blob/631c7e0d1a0b8ef2d1d6a4fcd01294fc
+  m320 HTTP 404: /_blob/631c7e0d1a0b8ef2d1d6a4fcd01294fc
+  grande HTTP 404: /_blob/631c7e0d1a0b8ef2d1d6a4fcd01294fc
+  osc HTTP 404: /_blob/631c7e0d1a0b8ef2d1d6a4fcd01294fc
+  movosc HTTP 404: /_blob/631c7e0d1a0b8ef2d1d6a4fcd01294fc
+  calma HTTP 404: /_blob/631c7e0d1a0b8ef2d1d6a4fcd01294fc
+
+AVISOS AGRUPADOS
+   228× pulsación · div.nx-dots > button.nx-dot · «Ir al apartado 1» · 26×26 px (< 40) · movosc
+   227× pulsación · div.nx-dots > button.nx-dot.ko · «Ir al apartado 1» · 26×26 px (< 40) · movosc
+   224× pulsación · div.nx-dots > button.nx-dot.ok · «Ir al apartado 1» · 26×26 px (< 40) · movosc
+    68× pulsación · div.termbar > button · «reiniciar» · 94×32 px (< 40) · movosc
+    40× pulsación · span.nx-est.nx-est-ok > button.nx-est-b · «Sin empezar» · 143×32 px (< 40) · m320,grande,movosc,calma
+    20× solape · div.nx-abanico.nx-ab-ok > button.nx-ab-c · «05 Hilos 0 % dominado» · se cruza 23×160 px con div.nx-abanico.nx-ab-ok > button.nx-ab-c «06 Gestión de memoria 0 » · esc,m320,grande,osc,movosc,calma
+    20× pulsación · div.sheet.center > button.sheetx · «✕» · 32×39 px (< 40) · m320,grande,movosc,calma
+    12× recortado · div.nx-abanico.nx-ab-ok > button.nx-ab-c · «05 Hilos 0 % dominado» · su contenedor div.nx-abanico.nx-ab-ok deja ver 89 % · esc,m320,osc
+    12× solape · div.nx-abanico.nx-ab-ok > button.nx-ab-c.activa · «07 Memoria virtual 0 % dominado · abiert» · se cruza 20×143 px con div.nx-abanico.nx-ab-ok > button.nx-ab-c «08 Gestión de entrada/sa» · esc,m320,grande,osc,movosc,calma
+     8× pulsación · details.panel.more > summary · «Logros 0 de 30» · 248×33 px (< 40) · m320,grande,movosc,calma
+     4× pulsación · svg > g · «Tema 3 · Gestión de procesos · 0 %3» · 38×61 px (< 40) · m320
+     4× pulsación · span.mchip.m0 > button.nx-est-b · «Sin empezar» · 139×32 px (< 40) · m320,grande,movosc,calma
+     3× pulsación · div.sdfoot-in > button#sdNext.btn.nx-avanza · «→» · 37×52 px (< 40) · m320
