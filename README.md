@@ -64,12 +64,13 @@ En total son **106 lecciones** y **1476 preguntas**. Incluye:
 
 Incluye:
 
-- **90 lecciones** (1105 pasos) con esquemas animados, ejemplos paso a paso y preguntas. Cada tema se estudia en modo **Lecciones** o en modo **Vídeo**: vídeos por partes, cada uno con su test y sus preguntas cortas.
+- **90 lecciones** (1106 pasos) con esquemas animados, ejemplos paso a paso y preguntas. Cada tema se estudia en modo **Lecciones** o en modo **Vídeo**: vídeos por partes, cada uno con su test y sus preguntas cortas.
 - **Test**: 2414 preguntas oficiales y 211 nuevas, por temas, de 5, 10, 20 o 40 preguntas. Cada respuesta explica por qué la buena es la buena y por qué fallan las demás.
 - **Simulacros** con el formato del examen: 2 h 30 min, test de 25 preguntas (5 puntos), dos preguntas cortas de verdadero o falso justificado (0,5 cada una) y cuatro problemas de 1 punto (planificación, dos de memoria y nodo i). Hay también un simulacro solo de test. El test resta ⅓ por fallo. Se puede elegir otro formato en el mismo panel.
 - **Preguntas cortas**: 139, con respuesta modelo y puntos clave para corregirte.
 - **Ejercicios**: 103 problemas resueltos y **51 generadores** que crean problemas nuevos en tres niveles (fácil, media y difícil), con la solución paso a paso, el método y los errores típicos. Se corrigen solos.
 - **Repaso rápido** de cada tema.
+- **Contenido opcional**: lo que amplía el temario lleva la etiqueta **Opcional** (una lección entera, 60 pasos de otras 14 lecciones, 708 preguntas oficiales y unas pocas nuevas, cortas, ejercicios y términos del repaso). No se quita nada: se puede estudiar, pero los simulacros no lo incluyen y los test solo lo incluyen si se elige «Incluirlo». En las lecciones, un enlace salta los pasos opcionales. La lista está en `app/teo/opcional.js`.
 - **Plan de estudio** día a día, que se rehace con lo que ya dominas, con la fecha del examen (21 de enero de 2027 por defecto, se puede cambiar) y una **cuenta atrás** en el inicio.
 
 ### Aspecto
@@ -178,7 +179,8 @@ app/                 la web: doble clic en app/index.html
   cmds.js            la chuleta
   teo/               Teoría: teo.js (vistas), indice.js, b01–b10.js (bancos),
                      t01–t10-lec.js (lecciones), t01–t10-rep.js (repasos),
-                     vf.js (cortas), ej.js (generadores), ej-datos.js (ejercicios), w.js (esquemas)
+                     vf.js (cortas), ej.js (generadores), ej-datos.js (ejercicios), w.js (esquemas),
+                     opcional.js (lo que se marca como opcional)
   nx/                capa de diseño, componentes y letras (nx/fuentes)
   dz/                capa de diseño: fondo, barra y botones
   videos/            los 50 vídeos por tema, sus partes.json y el índice (videos.js)
@@ -197,7 +199,7 @@ Todas se lanzan desde la raíz del repositorio.
 | Prueba | Qué comprueba | Cómo |
 |---|---|---|
 | `tools/test_v2.js` | Prácticas: lecciones, preguntas, ejercicios de terminal, parciales y chuleta | `node tools/test_v2.js app` |
-| `tools/test_teo.js` | Teoría: bancos, lecciones, cortas, ejercicios y generadores | `node tools/test_teo.js app` |
+| `tools/test_teo.js` | Teoría: bancos, lecciones, cortas, ejercicios, generadores y que todo lo que nombra `opcional.js` existe | `node tools/test_teo.js app` |
 | `tools/test_ej.js` | Los 51 generadores, 500 casos de cada uno y cada nivel | `node tools/test_ej.js` |
 | `tools/e2e_p3.js`, `e2e_p4.js`, `e2e_ex.js`, `e2e3.js` | Recorridos de Prácticas en un DOM simulado | `node tools/e2e3.js app` (necesita jsdom: `cd tools/jsd && npm install`) |
 | `tools/e2e_teo.mjs` | Recorrido de Teoría en un navegador real | `node tools/e2e_teo.mjs http://localhost:8000 capturas <carpeta con playwright-core>` |

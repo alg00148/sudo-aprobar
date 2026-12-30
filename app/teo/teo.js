@@ -101,11 +101,11 @@ function con(fs, fn) {
 const Q = {}, regd = {};
 function registra() {
   TODOS.forEach(t => {
-    if (TEO.bank[t] && !regd['b' + t]) { regd['b' + t] = 1; TEO.bank[t].forEach(a => { Q[a[0]] = { id: a[0], t, q: a[1], o: a[2], a: 0, e: a[3], r: a[4], l: a[5], org: 'of', type: 'mc', html: true }; }); }
+    if (TEO.bank[t] && !regd['b' + t]) { regd['b' + t] = 1; TEO.bank[t].forEach(a => { Q[a[0]] = { id: a[0], t, q: a[1], o: a[2], a: 0, e: a[3], r: a[4], l: a[5], org: 'of', type: 'mc', html: true, opc: opcPre(a[0]) }; }); }
     if (TEO.lec[t] && !regd['l' + t]) {
       regd['l' + t] = 1; const L = TEO.lec[t];
-      (L.qs || []).forEach(q => { Q[q.id] = { id: q.id, t, q: q.q, o: q.o, a: q.a || 0, w: q.w, r: q.r || 2, l: q.l, org: q.org || 'nu', type: 'mc', html: true }; });
-      L.lessons.forEach(l => { let n = 0; l.steps.forEach(s => { if (s.k !== 'q' && s.k !== 'predict') return; s.id = l.id + (s.k === 'q' ? '-q' : '-p') + (++n); s.html = true; if (s.k === 'q') Q[s.id] = Object.assign({}, s, { t, l: l.id, org: 'nu', r: 2, enLec: true }); }); });
+      (L.qs || []).forEach(q => { Q[q.id] = { id: q.id, t, q: q.q, o: q.o, a: q.a || 0, w: q.w, r: q.r || 2, l: q.l, org: q.org || 'nu', type: 'mc', html: true, opc: opcId(q.id) || opcLec(q.l) }; });
+      L.lessons.forEach(l => { let n = 0; l.steps.forEach(s => { if (s.k !== 'recap' && opcPaso(l.id, s)) s.opc = true; if (s.k !== 'q' && s.k !== 'predict') return; s.id = l.id + (s.k === 'q' ? '-q' : '-p') + (++n); s.html = true; if (s.k === 'q') Q[s.id] = Object.assign({}, s, { t, l: l.id, org: 'nu', r: 2, enLec: true }); }); });
     }
   });
 }
@@ -113,11 +113,20 @@ const temaLec = id => { const m = /^T(\d+)-/.exec(id || ''); return m ? +m[1] : 
 const lecInfo = id => { const i = idx(temaLec(id)); return i && i.lec.find(l => l[0] === id); };
 const sello = o => '<span class="t-org ' + (o === 'of' ? 'of' : 'nu') + '">' + (o === 'of' ? 'Oficial' : 'Nuevo') + '</span>';
 const aLec = l => lecInfo(l) ? ' <button type="button" class="linkbtn" data-tles="' + l + '">Repasar: ' + esc(lecInfo(l)[1]) + '</button>' : '';
-const origen = (o, l) => '<div class="t-src">' + sello(o) + aLec(l) + '</div>';
+/* contenido opcional (teo/opcional.js): lo que amplía el temario */
+const OPC = TEO.opc || {}, sinEt = s => String(s || '').replace(/<[^>]+>/g, '').trim();
+const opcPre = id => (OPC.bloques || []).includes(String(id).replace(/-\d+$/, ''));
+const opcLec = id => (OPC.lecciones || []).includes(id);
+const opcPaso = (lid, s) => opcLec(lid) || ((OPC.pasos || {})[lid] || []).some(a => sinEt(s.h || s.q).startsWith(a));
+const opcId = id => ['nuevas', 'cortas', 'ejercicios'].some(k => (OPC[k] || []).includes(id));
+const opcGen = g => (OPC.generadores || []).includes(g);
+const ETQ_OPC = '<span class="t-opc" title="Amplía el temario: no entra en los simulacros">Opcional</span>';
+const opcRep = (t, n) => ((OPC.repaso || {})[t] || []).includes(sinEt(n)) ? ' ' + ETQ_OPC : '';
+const origen = (o, l, op) => '<div class="t-src">' + sello(o) + (op ? ETQ_OPC : '') + aLec(l) + '</div>';
 /* explicación: por qué es la buena, por qué fallan las otras, su sello y la lección */
 function explica(q) {
   const h = q.w ? '<p>' + q.w[q.a] + '</p><ul class="t-malas">' + q.o.map((o, i) => i === q.a ? '' : '<li><b>' + o + '</b> ' + q.w[i] + '</li>').join('') + '</ul>' : '<div>' + (q.e || '') + '</div>';
-  return h + origen(q.org, q.l);
+  return h + origen(q.org, q.l, q.opc);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tles]'); if (b) { e.preventDefault(); verLeccion(b.dataset.tles); } });
 /* lectura de una lección en una hoja, sin salir de la pregunta */
@@ -132,8 +141,8 @@ function verLeccion(id) {
 /* Elegir n preguntas: primero lo fallado y lo que toca, luego lo no visto por relevancia; repartidas entre temas
    y sin repetir lección mientras queden otras. */
 function elige(ts, n, o) {
-  o = o || {}; const c = T().c, d = DAY(), por = {};
-  const vale = q => ts.includes(q.t) && !q.enLec && q.r >= (o.rmin || 2) && (!o.lec || q.l === o.lec) && (!o.solo || (o.solo === 'fallos' ? c[q.id] && !c[q.id][4] : !c[q.id]));
+  o = o || {}; const c = T().c, d = DAY(), por = {}, opc = o.opc !== undefined ? o.opc : !!T().cfg.opc;
+  const vale = q => ts.includes(q.t) && !q.enLec && (opc || !q.opc) && q.r >= (o.rmin || 2) && (!o.lec || q.l === o.lec) && (!o.solo || (o.solo === 'fallos' ? c[q.id] && !c[q.id][4] : !c[q.id]));
   ts.forEach(t => { por[t] = []; });
   Object.keys(Q).forEach(id => { const q = Q[id]; if (!vale(q)) return; const k = c[id]; let p = Math.random() * 1.2 + (q.r === 3 ? 1.4 : 0); if (!o.azar) p += !k ? 1.6 : k[1] <= d ? (k[4] ? 1.4 : 2.6) : -2; por[q.t].push([p, id]); });
   ts.forEach(t => por[t].sort((a, b) => b[0] - a[0]));
@@ -320,7 +329,7 @@ VISTAS.tema = v => {
   g.append(modo('Simulacro completo', 'El formato del examen, solo con este tema', () => nuevo('c', [t])), modo('Simulacro solo test', 'Con tiempo, penalización y nota', () => nuevo('t', [t])));
   if (i.short) g.appendChild(modo('Preguntas cortas', i.short + ' con respuesta modelo', () => ir('cortas', { ts: [t] })));
   if ((TEO.ejt || []).includes(t)) g.appendChild(modo('Ejercicios', 'Problemas de este tema', () => ir('ejercicios', { t }))); if (i.rep) g.appendChild(modo('Repaso rápido', 'El tema de un vistazo', () => ir('repaso', { ts: [t] }))); v.appendChild(g);
-  if (i.lec.length) { const s = el('section', 't-bloque t-lecs', '<h3>Lecciones</h3>'); i.lec.forEach((l, k) => { const f = fuerzaLec(l[0]), w = el('div', 'nx-lecf'), e = nivelLec(l[0], f); w.appendChild(fila(les[l[0]] ? '✓' : k + 1, esc(l[1]), Math.round(f * 100), l[2] + ' min', () => leccion(l[0]), les[l[0]] ? 'hecha' : '')); w.appendChild(el('span', 'nx-est', NIVL[e])); const h = w.lastChild; h.dataset.k = e; h.dataset.tl = l[0]; h.dataset.hecha = les[l[0]] ? 1 : 0; w.firstChild.dataset.l = l[0]; w.firstChild.dataset.min = l[2]; s.appendChild(w); }); miniLec(s, t, i); v.appendChild(s); zonaVid(v, t, s); }
+  if (i.lec.length) { const s = el('section', 't-bloque t-lecs', '<h3>Lecciones</h3>'); i.lec.forEach((l, k) => { const f = fuerzaLec(l[0]), w = el('div', 'nx-lecf'), e = nivelLec(l[0], f); w.appendChild(fila(les[l[0]] ? '✓' : k + 1, esc(l[1]) + (opcLec(l[0]) ? ' ' + ETQ_OPC : (OPC.pasos || {})[l[0]] ? ' <span class="t-opc t-opcp" title="Algunos pasos amplían el temario y se pueden saltar">Parte opcional</span>' : ''), Math.round(f * 100), l[2] + ' min', () => leccion(l[0]), les[l[0]] ? 'hecha' : '')); w.appendChild(el('span', 'nx-est', NIVL[e])); const h = w.lastChild; h.dataset.k = e; h.dataset.tl = l[0]; h.dataset.hecha = les[l[0]] ? 1 : 0; w.firstChild.dataset.l = l[0]; w.firstChild.dataset.min = l[2]; s.appendChild(w); }); miniLec(s, t, i); v.appendChild(s); zonaVid(v, t, s); }
   { const f = [!i.lec.length && 'las lecciones', !i.short && 'las preguntas cortas', !i.rep && 'el repaso rápido', !i.tags && 'la revisión de una parte de las preguntas oficiales'].filter(Boolean); if (f.length) v.appendChild(el('p', 't-falta', '<b>En preparación:</b> ' + (f.length > 1 ? f.slice(0, -1).join(', ') + ' y ' + f[f.length - 1] : f[0]) + '.')); }
 };
 function leccion(id) {
@@ -484,7 +493,8 @@ function cortasFij(box, t, p, ps) {
   const cs = p.cortas.map((x, k) => {
     if (x.id_vf) { const c = corta(x.id_vf); if (!c) console.warn('Vídeo: la afirmación no está', x.id_vf); return c ? Object.assign({}, c, { banco: true }) : null; }
     const z = x.nueva, af = esc(vstr(z.afirmacion)), pts = (Array.isArray(z.puntos_clave) ? z.puntos_clave : []).map(s => esc(String(s))).filter(Boolean);
-    return { id: 'vfn' + t + '-' + p.n + '-' + k, t, v: z.verdadera, af, q: '<p class="t-vfh">Justifica si es verdadera o falsa:</p><blockquote class="t-af">' + af + '</blockquote>', a: '<p>' + esc(vstr(z.respuesta_modelo)) + '</p>' + vNuevo(), pts: pts.length ? pts : ['Tu justificación dice lo mismo que la respuesta modelo'] };
+    const op = (((OPC.videos || {})['t' + t + '-' + p.n] || {}).cortas || []).includes(k);
+    return { id: 'vfn' + t + '-' + p.n + '-' + k, t, v: z.verdadera, af, opc: op, q: (op ? '<p>' + ETQ_OPC + '</p>' : '') + '<p class="t-vfh">Justifica si es verdadera o falsa:</p><blockquote class="t-af">' + af + '</blockquote>', a: '<p>' + esc(vstr(z.respuesta_modelo)) + '</p>' + vNuevo(), pts: pts.length ? pts : ['Tu justificación dice lo mismo que la respuesta modelo'] };
   }).filter(Boolean);
   let k = 0, justo = false;
   const termina = () => { r.c = DAY(); if (r.cr && (r.f || 0) >= .9) r.cr = 0; if (!r.q) r.q = { ok: 0, tot: 0 }; save(); justo = vCuenta(t, p); };
@@ -526,7 +536,8 @@ VISTAS.test = v => {
   const tx = () => { go.textContent = 'Empezar ' + n + ' preguntas'; }; tx();
   p.append(el('h3', '', 'Preguntas'), selN([5, 10, 20, 30, 40, 60], n, x => { n = x; tx(); }), el('h3', '', 'Temas'), selTemas(ts, x => { ts = x; }),
     el('h3', '', 'Cuáles'), unaDe([['', 'Las que más te convienen'], ['nuevas', 'Solo las que no he visto'], ['fallos', 'Solo mis fallos']], '', x => { solo = x; }),
-    el('h3', '', 'Corrección'), unaDe([['ya', 'Al momento, con explicación'], ['fin', 'Al final, con nota']], fb, x => { fb = x; }), go); v.appendChild(p);
+    el('h3', '', 'Corrección'), unaDe([['ya', 'Al momento, con explicación'], ['fin', 'Al final, con nota']], fb, x => { fb = x; }),
+    el('h3', '', 'Lo opcional'), unaDe([['no', 'Sin lo opcional'], ['si', 'Incluirlo']], c.opc ? 'si' : 'no', x => { c.opc = x === 'si'; save(); }), el('p', 'small muted', 'Lo opcional amplía el temario. Los simulacros nunca lo incluyen.'), go); v.appendChild(p);
 };
 
 /* ================= SIMULACROS ================= */
@@ -554,7 +565,7 @@ VISTAS.simulacro = v => {
 function nuevo(k, ts) {
   const E = cfg();
   const go = () => con(ts.map(fTest).concat(k === 'c' ? (E.cortas.vf && fVf().length ? [fVf()] : ts.map(fRep)).concat([fEj()]) : []), () => {
-    const ids = elige(ts, E.test.n, { azar: true }), run = { k, title: NOMBRE[k], ts, ids, pen: E.test.pen, pts: k === 'c' ? E.test.pts : 10, limit: (k === 'c' ? E.min : E.minTest) * 60 };
+    const ids = elige(ts, E.test.n, { azar: true, opc: false }), run = { k, title: NOMBRE[k], ts, ids, pen: E.test.pen, pts: k === 'c' ? E.test.pts : 10, limit: (k === 'c' ? E.min : E.minTest) * 60 };
     if (!ids.length) { toast('No hay preguntas de esos temas.'); return; }
     if (k === 'c') { run.cor = E.cortas.vf && TEO.vf ? eligeVf(ts, E.cortas.n) : eligeCor(ts, E.cortas.n); run.corPts = run.cor.length ? E.cortas.pts : 0; run.ejs = eligeEj(ts, E.ej.n, E.ej.temas); run.ejPts = run.ejs.length ? E.ej.pts : 0; }
     arranca(run); });
@@ -567,7 +578,7 @@ function aviso(go) {
   w.append(boton('Seguir con el que tengo', 'acc', () => { s.close(); ir('examen'); }), boton('Empezar otro', 'ghost', () => { s.close(); T().run = null; save(); go(); })); c.appendChild(w);
 }
 function eligeCor(ts, n) {
-  const cs = shuffle([].concat(...ts.filter(t => TEO.rep[t]).map(t => TEO.rep[t].short.map(s => s.id)))), out = [];
+  const cs = shuffle([].concat(...ts.filter(t => TEO.rep[t]).map(t => TEO.rep[t].short.map(s => s.id)))).filter(id => !opcId(id)), out = [];
   cs.forEach(id => { if (out.length < n && !out.some(x => temaDe(x) === temaDe(id))) out.push(id); }); cs.forEach(id => { if (out.length < n && !out.includes(id)) out.push(id); }); return out;
 }
 /* cortas V/F: de temas distintos y, si son dos o más, al menos una verdadera y una falsa */
@@ -684,12 +695,12 @@ VISTAS.cortas = v => {
       const d = el('details', 't-bloque', '<summary>Ver todas</summary>'); cs.forEach(c => { const h = sh[c.id]; d.appendChild(fila(c.t, c.af, null, h ? Math.round(h.s * 100) + ' %' : '', () => ir('corta', { id: c.id, ts }), 't-cor' + (h ? ' hecha' : ''))); }); vf.appendChild(d); }); };
   const dib = () => {
     dibVf(); lista.innerHTML = '<h3>De desarrollo (práctica)</h3>'; const cs = cortasDe(ts), sh = T().sh; if (!cs.length) { lista.appendChild(el('p', 'muted', 'Todavía no hay cortas de esos temas.')); return; }
-    lista.appendChild(boton('Hacer una al azar', 'acc big', () => otraCorta(ts))); const l = el('section', 't-bloque'); cs.forEach(c => { const h = sh[c.id]; l.appendChild(fila(temaDe(c.id), c.q, null, h ? Math.round(h.s * 100) + ' %' : '', () => ir('corta', { id: c.id, ts }), 't-cor' + (h ? ' hecha' : ''))); }); lista.appendChild(l); };
+    lista.appendChild(boton('Hacer una al azar', 'acc big', () => otraCorta(ts))); const l = el('section', 't-bloque'); cs.forEach(c => { const h = sh[c.id]; l.appendChild(fila(temaDe(c.id), c.q + (opcId(c.id) ? ' ' + ETQ_OPC : ''), null, h ? Math.round(h.s * 100) + ' %' : '', () => ir('corta', { id: c.id, ts }), 't-cor' + (h ? ' hecha' : ''))); }); lista.appendChild(l); };
   s.appendChild(selTemas(ts, x => { ts = x; R.ts = x; con(x.map(fRep), dib); })); v.append(s, vf, lista);
 };
 VISTAS.corta = v => {
   const { id, ts = TODOS } = R, c = corta(id); if (!c) { con([esVf(id) ? fVf() : fRep(temaDe(id))], () => { if (R.v !== 'corta') return; if (corta(id)) pinta(); else ir('cortas'); }); return; }
-  const h = T().sh[id], p = el('section', 'panel'); v.append(enlace('Todas las cortas', () => ir('cortas', { ts })), p); const tag = '<div class="steptag">Tema ' + temaDe(id) + '</div>';
+  const h = T().sh[id], p = el('section', 'panel'); v.append(enlace('Todas las cortas', () => ir('cortas', { ts })), p); const tag = '<div class="steptag">Tema ' + temaDe(id) + (opcId(id) ? ' ' + ETQ_OPC : '') + '</div>';
   p.innerHTML = tag + '<div class="qtxt">' + c.q + '</div>'; const ta = el('textarea', 'feyn t-ta'); ta.setAttribute('aria-label', 'Tu respuesta'); ta.placeholder = 'Escríbela como en el examen: entre 5 y 10 líneas.'; if (h && h.x) p.insertAdjacentHTML('beforeend', '<p class="small muted">Tu última autoevaluación: ' + Math.round(h.s * 100) + ' %. Inténtalo otra vez de memoria.</p>'); let ver = null; if (esVf(id)) p.append(veredicto(null, x => { ver = x; }), el('p', 'small t-avf', AVISO_VF)); p.appendChild(ta);
   const r = el('div', 'row'); r.appendChild(boton('Comparar con la respuesta modelo', 'acc big', () => {
     p.innerHTML = tag; const m = el('p', 't-auto'); const g = (s, ps) => { const nuevaC = !T().sh[id]; T().sh[id] = { s, p: ps, d: DAY(), x: ta.value.slice(0, 2000) }; save(); if (nuevaC && ta.value.trim().length > 30) addXP(10, 'corta hecha', true); m.innerHTML = '<b>' + Math.round(s * 100) + ' %</b> de los puntos clave, según tu autoevaluación.'; };
@@ -704,10 +715,10 @@ function ejDe(x) { if (!x) return null; if (x.i) return TEO.ej.find(e => e.id ==
 const gens = ts => Object.keys(TEO.gen).filter(g => ts.includes(TEO.gen[g].t));
 const nuevoEj = (g, f) => ({ g, f, s: Math.floor(Math.random() * 1e9) });
 function eligeEj(ts, n, temas) {
-  const out = [], libre = g => TEO.gen[g] && !out.some(x => x.g === g);
+  const out = [], libre = g => TEO.gen[g] && !opcGen(g) && !out.some(x => x.g === g), gens = ts => Object.keys(TEO.gen).filter(g => ts.includes(TEO.gen[g].t) && !opcGen(g));
   (temas || []).forEach(sl => { if (out.length >= n || !ts.includes(sl.t)) return; const pref = sl.g.filter(libre), otros = gens([sl.t]).filter(libre), g = pref.length ? pick(pref) : otros.length ? pick(otros) : null; if (g) out.push(nuevoEj(g, 2)); });
   const gs = shuffle(gens(ts)), tem = new Set(out.map(x => TEO.gen[x.g].t)); gs.forEach(g => { if (out.length < n && !tem.has(TEO.gen[g].t)) { tem.add(TEO.gen[g].t); out.push(nuevoEj(g, 2)); } });
-  gs.forEach(g => { if (out.length < n && !out.some(x => x.g === g)) out.push(nuevoEj(g, 2)); }); shuffle(TEO.ej.filter(e => ts.includes(e.t))).forEach(e => { if (out.length < n) out.push({ i: e.id }); }); while (gs.length && out.length < n) out.push(nuevoEj(pick(gs), 2)); return out;
+  gs.forEach(g => { if (out.length < n && !out.some(x => x.g === g)) out.push(nuevoEj(g, 2)); }); shuffle(TEO.ej.filter(e => ts.includes(e.t) && !opcId(e.id))).forEach(e => { if (out.length < n) out.push({ i: e.id }); }); while (gs.length && out.length < n) out.push(nuevoEj(pick(gs), 2)); return out;
 }
 /* la corrección tolerante (decimales, miles, unidades, potencias) es de ej.js */
 const corrigeEj = (e, a) => { const g = TEO.gradeEj(e, a); return { r: g.campos.map(c => c.ok), frac: g.nota, sol: g.campos.map(c => c.sol) }; };
@@ -795,12 +806,12 @@ VISTAS.ejercicios = v => {
       s.innerHTML = '<h3><span class="nx-ej-tn">' + String(t).padStart(2, '0') + '</span>' + esc(i.title) + '</h3>';
       const g = el('div', 'nx-ej-rej');
       gs.forEach(k => { const h = (T().ejd || {})[k + ':' + D], ht = T().ej[k], [cat, cn] = catEj(k);
-        const b = el('button', 't-gen nx-ejc', miniEj(cat) + '<span class="nx-ej-cat">' + cn + '</span><b class="nx-ej-nom">' + esc(TEO.gen[k].n) + '</b><span class="nx-ej-pie">' + (h ? anilloEj(h[0], h[1]) + '<em><span class="nx-ej-n">' + h[0] + '</span> de ' + h[1] + ' bien ' + tag + '</em>' : '<em class="nx-ej-nuevo">Sin intentar ' + tag + (ht ? '<small>' + ht[0] + ' de ' + ht[1] + ' en total</small>' : '') + '</em>') + '<span class="nx-ej-ir">Resolver' + FLECHA_EJ + '</span></span>');
+        const b = el('button', 't-gen nx-ejc', miniEj(cat) + '<span class="nx-ej-cat">' + cn + '</span><b class="nx-ej-nom">' + esc(TEO.gen[k].n) + (opcGen(k) ? ' ' + ETQ_OPC : '') + '</b><span class="nx-ej-pie">' + (h ? anilloEj(h[0], h[1]) + '<em><span class="nx-ej-n">' + h[0] + '</span> de ' + h[1] + ' bien ' + tag + '</em>' : '<em class="nx-ej-nuevo">Sin intentar ' + tag + (ht ? '<small>' + ht[0] + ' de ' + ht[1] + ' en total</small>' : '') + '</em>') + '<span class="nx-ej-ir">Resolver' + FLECHA_EJ + '</span></span>');
         b.setAttribute('aria-label', TEO.gen[k].n + ', ' + DN.toLowerCase() + ': ' + (h ? h[0] + ' de ' + h[1] + ' bien' : 'sin intentar en este nivel'));
         b.type = 'button'; b.dataset.g = k; b.style.setProperty('--n', n++); b.onclick = () => ir('ejercicio', { x: nuevoEj(k, T().cfg.dif || 1), t: R.t }); g.appendChild(b); });
       s.appendChild(g);
       const reD = re.filter(e => (e.dif || 1) === D); nr += reD.length;
-      if (reD.length) { const d = el('details', 't-rev nx-ej-res', '<summary><span class="nx-ej-res-n">' + reD.length + '</span> ' + (reD.length === 1 ? 'problema' : 'problemas') + ' con la solución explicada ' + tag + '</summary>'); reD.forEach(e => { const r = fila(e.dif || 1, e.h, null, e.org === 'of' ? 'Oficial' : '', () => ir('ejercicio', { x: { i: e.id }, t: R.t })); r.dataset.dif = e.dif || 1; d.appendChild(r); }); s.appendChild(d); }
+      if (reD.length) { const d = el('details', 't-rev nx-ej-res', '<summary><span class="nx-ej-res-n">' + reD.length + '</span> ' + (reD.length === 1 ? 'problema' : 'problemas') + ' con la solución explicada ' + tag + '</summary>'); reD.forEach(e => { const r = fila(e.dif || 1, e.h + (opcId(e.id) ? ' ' + ETQ_OPC : ''), null, e.org === 'of' ? 'Oficial' : '', () => ir('ejercicio', { x: { i: e.id }, t: R.t })); r.dataset.dif = e.dif || 1; d.appendChild(r); }); s.appendChild(d); }
       else if (re.length) s.appendChild(el('p', 'nx-ej-sinres', 'No hay problemas resueltos de nivel ' + DN.toLowerCase() + ' en este tema; hay ' + re.length + ' de otros niveles.'));
       lista.appendChild(s);
     });
@@ -879,9 +890,9 @@ VISTAS.repaso = v => {
 };
 function hoja(r) {
   const q = r.quick, s = el('article', 'panel t-hoja'), dl = (c, xs) => '<dl class="' + c + '">' + xs.map(x => '<div><dt>' + x[0] + '</dt><dd class="t-tapa">' + x[1] + '</dd></div>').join('') + '</dl>';
-  s.innerHTML = '<h3>' + r.t + '. ' + esc(r.title) + '</h3><h4>Lo imprescindible</h4><ul>' + q.ideas.map(x => '<li>' + x + '</li>').join('') + '</ul>' + (q.formulas && q.formulas.length ? '<h4>Fórmulas</h4>' + dl('t-for', q.formulas.map(f => [f.n, '<b>' + f.f + '</b> <span>' + (f.x || '') + '</span>'])) : '') +
+  s.innerHTML = '<h3>' + r.t + '. ' + esc(r.title) + '</h3><h4>Lo imprescindible</h4><ul>' + q.ideas.map(x => '<li>' + x + '</li>').join('') + '</ul>' + (q.formulas && q.formulas.length ? '<h4>Fórmulas</h4>' + dl('t-for', q.formulas.map(f => [f.n + opcRep(r.t, f.n), '<b>' + f.f + '</b> <span>' + (f.x || '') + '</span>'])) : '') +
     (q.comps || []).map(c => '<h4>' + c.h + '</h4><div class="tbl"><table><tr>' + c.cols.map(x => '<th>' + x + '</th>').join('') + '</tr>' + c.rows.map(f => '<tr>' + f.map((x, i) => i ? '<td class="t-tapa">' + x + '</td>' : '<th>' + x + '</th>').join('') + '</tr>').join('') + '</table></div>').join('') +
-    '<h4>Trampas</h4>' + dl('t-tra', q.traps.map(x => [x.m, x.r])) + '<h4>Vocabulario</h4>' + dl('t-voc', q.terms);
+    '<h4>Trampas</h4>' + dl('t-tra', q.traps.map(x => [x.m, x.r])) + '<h4>Vocabulario</h4>' + dl('t-voc', q.terms.map(x => [x[0] + opcRep(r.t, x[0]), x[1]]));
   s.addEventListener('click', e => { const t = e.target.closest('.t-tapa'); if (t && t.closest('.tapado')) t.classList.toggle('ver'); });
   const b = el('div', 'row t-nop'); b.append(boton('Comprobar con 10 preguntas', 'acc', () => { T().rep[r.t] = DAY(); save(); testRapido([r.t], 10); }), boton('Ver el tema', 'ghost', () => ir('tema', { t: r.t }))); s.appendChild(b); return s;
 }

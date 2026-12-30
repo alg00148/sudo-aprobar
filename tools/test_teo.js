@@ -55,6 +55,21 @@ T.ej.forEach(e => { const d = 'ejercicio ' + e.id; uno(e.id, d); revEj(e, d); if
 function revEj(e, d) { html(e.q, d); if (!e.f || !e.f.length) return bad(d + ' sin campos'); if (!e.s || !e.s.length) bad(d + ' sin pasos'); (e.s || []).forEach(s => html(s, d)); e.f.forEach(f => { html(f.l, d); if (Array.isArray(f.a) ? !f.a.length || !f.a[0] : !Number.isFinite(f.a)) bad(d + ' campo «' + f.l + '»: ' + f.a); }); const g = T.gradeEj(e, e.f.map(f => Array.isArray(f.a) ? f.a[0] : String(f.a).replace('.', ','))); if (!g.ok) bad(d + ' no acepta su propia solución: ' + e.f.filter((f, i) => !g.campos[i].ok).map(f => f.l + '=' + f.a).join(' · ')); if (T.gradeEj(e, e.f.map(() => '')).n) bad(d + ' da por buena una respuesta vacía'); }
 const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 let ng = 0; Object.keys(T.gen).forEach(g => { const G = T.gen[g]; if (!G.n || !G.t || !G.metodo) bad('generador ' + g + ' sin nombre, tema o método'); for (const dif of [1, 2, 3]) for (let s = 1; s <= 25; s++) { const d = 'generador ' + g + ' dif ' + dif + ' semilla ' + s; try { const e = G.make(dif, rng(s * 7919)); ng++; revEj(e, d); if (JSON.stringify(G.make(dif, rng(s * 7919))) !== JSON.stringify(e)) bad(d + ' no es reproducible'); } catch (x) { bad(d + ': ' + x.message); } } });
+/* contenido opcional: todo lo que nombra teo/opcional.js existe y está bien escrito */
+if (run('opcional.js')) { const O = T.opc || {}, sin = s => pl(s || ''), PRE = new Set(); let no = 0;
+  Object.values(T.bank).forEach(B => B.forEach(a => PRE.add(a[0].replace(/-\d+$/, ''))));
+  (O.bloques || []).forEach(p => { if (!PRE.has(p)) bad('opcional: no hay preguntas con el prefijo ' + p); else no += [].concat(...Object.values(T.bank)).filter(a => a[0].replace(/-\d+$/, '') === p).length; });
+  (O.lecciones || []).forEach(l => { if (!LID.has(l)) bad('opcional: no existe la lección ' + l); });
+  let np = 0; Object.entries(O.pasos || {}).forEach(([lid, xs]) => { const t = +lid.slice(1).split('-')[0], L = T.lec[t] && T.lec[t].lessons.find(l => l.id === lid); if (!L) return bad('opcional: no existe la lección ' + lid);
+    xs.forEach(a => { const n = L.steps.filter(s => s.k !== 'recap' && sin(s.h || s.q).startsWith(a)).length; if (n !== 1) bad('opcional: ' + lid + ' «' + a + '» señala ' + n + ' pasos'); else np++; });
+    if (L.steps.filter(s => s.k !== 'recap').every(s => xs.some(a => sin(s.h || s.q).startsWith(a)))) bad('opcional: ' + lid + ' tiene todos los pasos opcionales; ponla en lecciones'); });
+  const QN = new Set(); Object.values(T.lec).forEach(L => (L.qs || []).forEach(q => QN.add(q.id)));
+  (O.nuevas || []).forEach(id => { if (!QN.has(id)) bad('opcional: no existe la pregunta ' + id); });
+  (O.cortas || []).forEach(id => { if (!Object.values(T.rep).some(R => R.short.some(c => c.id === id))) bad('opcional: no existe la corta ' + id); });
+  (O.ejercicios || []).forEach(id => { if (!T.ej.some(e => e.id === id)) bad('opcional: no existe el ejercicio ' + id); });
+  (O.generadores || []).forEach(g => { if (!T.gen[g]) bad('opcional: no existe el generador ' + g); });
+  Object.entries(O.repaso || {}).forEach(([t, xs]) => { const q = T.rep[t] && T.rep[t].quick; if (!q) return; const ns = (q.formulas || []).map(f => f.n).concat(q.terms.map(x => sin(x[0]))); xs.forEach(n => { if (!ns.includes(n)) bad('opcional: el repaso ' + t + ' no tiene «' + n + '»'); }); });
+  console.log('opcional: ' + no + ' preguntas oficiales, lecciones enteras ' + (O.lecciones || []).length + ' y ' + np + ' pasos de ' + Object.keys(O.pasos || {}).length + ' lecciones'); } else falta('sin opcional.js');
 console.log('preguntas oficiales ' + tot.of + ' | nuevas ' + tot.nu + ' | cortas ' + tot.cortas + ' | lecciones ' + tot.lec + ' (' + tot.pasos + ' pasos) | ejercicios ' + T.ej.length + ' | generadores ' + Object.keys(T.gen).length + ' (' + ng + ' problemas probados)');
 console.log('la correcta es la más larga: banco y lecciones ' + Math.round(larga / Math.max(1, nmc) * 100) + ' % | nuevas ' + Math.round(largaN / Math.max(1, nN) * 100) + ' % (al azar, 25 %)'); if (nN > 40 && largaN / nN > .4) bad('en las nuevas, la correcta se adivina por ser la más larga');
 console.log('errores ' + errs + ' | avisos ' + av); process.exitCode = errs ? 1 : 0;

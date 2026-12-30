@@ -556,7 +556,10 @@ function renderStep() {
   const esLec = P.mode === 'lesson' || P.leccion; const hasBack = esLec && P.queue.slice(0, P.i).some(s => s.k === 'learn' || s.k === 'trap' || s.k === 'demo'); pBack.hidden = !hasBack;
   if (P.i >= P.queue.length) return finish();
   const s = P.queue[P.i];
-  const tag = (t) => pInner.appendChild(el('div', 'steptag', t));
+  /* lo opcional de Teoría (teo/opcional.js) lleva su etiqueta y, en las lecciones, un atajo para saltarlo */
+  const tag = (t) => { const x = pInner.appendChild(el('div', 'steptag', t + (s.opc ? ' <span class="t-opc">Opcional</span>' : '')));
+    if (s.opc && esLec) { const j = P.queue.findIndex((y, k) => k > P.i && !y.opc), a = el('button', 'linkbtn skiplink', 'Es opcional: saltar lo opcional →'); a.type = 'button'; a.onclick = () => { P.i = j > 0 ? j : P.queue.length; renderStep(); }; pInner.appendChild(a); }
+    return x; };
   const isQ = s.k === 'q' || s.k === 'term' || (!s.k && (s.o || s.blanks || s.type));
   const skipTheory = () => { const j = P.queue.findIndex((x, k) => k > P.i && (x.k === 'q' || x.k === 'term')); if (j > 0) { const a = el('button', 'linkbtn skiplink', 'Ya lo sé: ir al siguiente ejercicio →'); a.onclick = () => { P.i = j; renderStep(); }; pInner.appendChild(a); } };
   if (s.k === 'learn') { tag('Concepto' + (s.n ? ' · ' + s.n : '')); if (s.h) pInner.appendChild(el('h2', 'steph', s.h)); pInner.appendChild(el('div', 'learn', s.b)); if (esLec) skipTheory(); setFoot('', '', 'Continuar', true); return; }
